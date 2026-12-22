@@ -8,7 +8,7 @@ import { ALL_SALON_SERVICES } from '@/app/services/servicesData';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'About', href: '/about-us' },
   { label: 'Services', href: '/services' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Stylists', href: '/stylists' },
