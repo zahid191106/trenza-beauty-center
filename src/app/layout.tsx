@@ -31,6 +31,15 @@ export const metadata: Metadata = {
   title: "Trenza Beauty Center",
   description:
     "Discover expert hair, skin, bridal, and beauty services at Trenza Beauty Center.",
+  icons: {
+    icon: [
+      {
+        url: '/images/monogram.svg?v=2',
+        type: 'image/svg+xml',
+        sizes: 'any',
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

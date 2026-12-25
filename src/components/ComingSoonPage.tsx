@@ -38,7 +38,7 @@ export default function ComingSoonPage({
           </span>
 
           <div className="space-y-3">
-            <h1 className="font-logo text-3xl sm:text-5xl font-bold tracking-wide text-neutral-900 uppercase leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-wide text-neutral-900 uppercase leading-tight">
               {title}
             </h1>
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-lg mx-auto">

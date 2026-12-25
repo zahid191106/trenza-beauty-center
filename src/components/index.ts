@@ -13,4 +13,5 @@ export { default as ContactSection } from "./sections/ContactSection";
 export { default as TeamSection } from "./sections/TeamSection";
 export { default as WhyUsSection } from "./sections/WhyUsSection";
 export { default as PopularServices } from "./sections/PopularServices";
+export { default as HomeServiceSection } from "./sections/HomeServiceSection";
 

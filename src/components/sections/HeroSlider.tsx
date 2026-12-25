@@ -27,7 +27,7 @@ export default function HeroSlider() {
     <section
       aria-label="Featured salon services"
       aria-roledescription="carousel"
-      className="relative h-[100vh] -top-18 w-full overflow-hidden bg-light-color font-sans text-[#262124] "
+      className="relative h-screen -top-18 w-full overflow-hidden bg-light-color font-sans text-[#262124] "
     >
       {HERO_SLIDES.map((slide, index) => {
         const isActive = index === current;
@@ -46,12 +46,12 @@ export default function HeroSlider() {
           >
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-cover bg-[position:68%_center] md:bg-center"
+              className="absolute inset-0 bg-cover bg-position-[68%_center] md:bg-center"
               style={{ backgroundImage: `url("${slide.image}")` }}
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#F7DCE2]/95 via-[#F7DCE2]/80 to-[#F7DCE2]/90 md:bg-gradient-to-r md:from-[#F7DCE2]/90 md:via-[#F7DCE2]/95 md:to-transparent"
+              className="absolute inset-0 bg-linear-to-t from-[#F7DCE2]/95 via-[#F7DCE2]/80 to-[#F7DCE2]/90 md:bg-linear-to-r md:from-[#F7DCE2]/90 md:via-[#F7DCE2]/95 md:to-transparent"
             />
 
             <div className="relative mx-auto flex h-full max-w-7xl items-center px-6 py-24 sm:px-10 md:px-20">
@@ -63,7 +63,7 @@ export default function HeroSlider() {
                   </span>
                 </div>
 
-                <h1 className="text-[clamp(2.5rem,8vw,4rem)] font-logo font-semibold uppercase leading-[1.04] tracking-tight text-neutral-600 sm:text-6xl md:text-7xl lg:text-[78px]">
+                <h1 className="text-[clamp(2.5rem,8vw,4rem)] font-semibold uppercase leading-[1.04] tracking-tight text-neutral-600 sm:text-6xl md:text-7xl lg:text-[78px]">
                   {slide.titleWord1}
                   <span className="mt-1 block text-[#BE408E]">{slide.titleWord2}</span>
                 </h1>

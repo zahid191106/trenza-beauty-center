@@ -35,6 +35,14 @@
   box-shadow: var(--pink-shadow);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @keyframes trenza-marquee {
   0% {
     transform: translate3d(0, 0, 0);

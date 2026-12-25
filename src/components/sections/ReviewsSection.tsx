@@ -1,7 +1,18 @@
 'use client';
 
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Suspense, useRef, useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Star,
+} from 'lucide-react';
+import { Autoplay, EffectCoverflow } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperInstance } from 'swiper';
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
 import { HAPPY_CLIENTS, type ClientReview } from '@/data/salonData';
 
 function ReviewCard({ review }: { review: ClientReview }) {
@@ -37,9 +48,59 @@ function ReviewCard({ review }: { review: ClientReview }) {
   );
 }
 
+function MobileReviewCard({ review }: { review: ClientReview }) {
+  return (
+    <article className="rounded-3xl border border-[#C81D77]/15 bg-white/85 p-6 shadow-md backdrop-blur-md">
+      <div className="flex items-start justify-between">
+        <span
+          aria-hidden="true"
+          className="font-logo text-7xl leading-[0.7] text-[#C81D77]/25"
+        >
+          “
+        </span>
+        <div
+          className="flex items-center gap-0.5 pt-1"
+          aria-label="5 out of 5 stars"
+        >
+          {Array.from({ length: 5 }, (_, index) => (
+            <Star
+              key={index}
+              className="h-4 w-4 fill-[#C59B4E] text-[#C59B4E]"
+            />
+          ))}
+        </div>
+      </div>
+
+      <blockquote className="mt-5 min-h-32 text-base italic leading-relaxed text-neutral-800">
+        “{review.quote}”
+      </blockquote>
+
+      <footer className="mt-6 flex items-center gap-3 border-t border-[#C81D77]/20 pt-4">
+        <img
+          src={review.avatar}
+          alt=""
+          className="h-12 w-12 shrink-0 rounded-xl object-cover"
+        />
+        <div className="min-w-0">
+          <p className="truncate text-sm font-extrabold tracking-wide text-neutral-900 uppercase">
+            {review.clientName}
+          </p>
+          <p className="mt-1 truncate text-[10px] font-bold tracking-[0.1em] text-[#C81D77] uppercase">
+            {review.styledBy}
+          </p>
+        </div>
+      </footer>
+    </article>
+  );
+}
+
 export default function HappyClientsSection() {
   const [isPaused, setIsPaused] = useState(false);
   const [activeOffset, setActiveOffset] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [autoplayProgress, setAutoplayProgress] = useState(0);
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   // Duplicate list once for seamless continuous horizontal motion
   const loopedReviews = [...HAPPY_CLIENTS, ...HAPPY_CLIENTS];
@@ -80,7 +141,7 @@ export default function HappyClientsSection() {
                   className="h-14 sm:h-30 w-0.5 bg-dark-pink/80 shrink-0"
                 />
                 <div className="flex flex-col gap-4">
-                  <h2 className="font-logo font-semibold text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 uppercase">
+                  <h2 className="font-semibold text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 uppercase">
                     HAPPY <span className="text-dark-pink">CLIENTS</span>
                   </h2>
                   <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg md:ml-4">
@@ -98,8 +159,8 @@ export default function HappyClientsSection() {
             </p> */}
           </div>
 
-          {/* Controls */}
-          <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
+          {/* Desktop marquee controls */}
+          <div className="hidden md:flex items-center gap-2 self-start md:self-auto shrink-0">
             <button
               type="button"
               onClick={() => handleStep(-1)}
@@ -129,23 +190,151 @@ export default function HappyClientsSection() {
         </div>
       </div>
 
-      {/* Moving Slider Track */}
-      <div className="relative w-full overflow-hidden pb-3">
-        <div
-          className={`animate-trenza-marquee gap-5 sm:gap-6 px-4 sm:px-6 ${
-            isPaused ? 'is-paused' : ''
-          }`}
-          style={
-            isPaused
-              ? { transform: `translate3d(-${activeOffset * 404}px, 0, 0)` }
-              : undefined
-          }
-        >
-          {loopedReviews.map((review, idx) => (
-            <ReviewCard key={`${review.id}-${idx}`} review={review} />
-          ))}
+      {/* Mobile: centered 3D coverflow reviews */}
+      <div className="relative z-10 block md:hidden px-4">
+        <img
+          src="/images/leaf-down.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-3 top-8 w-16 opacity-35"
+        />
+        <img
+          src="/images/leaf-up.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-3 bottom-16 w-16 opacity-35"
+        />
+
+        <div className="relative overflow-hidden py-3">
+          <Suspense fallback={<div aria-hidden="true" className="min-h-72" />}>
+            <Swiper
+              modules={[EffectCoverflow, Autoplay]}
+              effect="coverflow"
+              grabCursor={true}
+              centeredSlides={true}
+              slidesPerView={1.15}
+              loop={true}
+              autoplay={{
+                delay: 4000,
+                disableOnInteraction: false,
+              }}
+              coverflowEffect={{
+                rotate: 0,
+                stretch: 0,
+                depth: 120,
+                modifier: 2,
+                slideShadows: false,
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => {
+                setActiveIndex(swiper.realIndex);
+                setAutoplayProgress(0);
+              }}
+              onAutoplayTimeLeft={(_, _timeLeft, percentage) => {
+                setAutoplayProgress(1 - percentage);
+              }}
+              className="reviews-coverflow w-full overflow-visible"
+            >
+              {HAPPY_CLIENTS.map((review) => (
+                <SwiperSlide key={review.id} className="h-auto">
+                  <MobileReviewCard review={review} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </Suspense>
+        </div>
+
+        <div className="relative z-10 mx-auto mt-5 flex max-w-sm items-center gap-3">
+          <button
+            type="button"
+            onClick={() => swiperRef.current?.slidePrev()}
+            aria-label="Previous client review"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C81D77]/25 bg-white/80 text-[#C81D77] transition-colors hover:bg-[#C81D77] hover:text-white"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <div className="min-w-0 flex-1">
+            <div
+              className="h-1.5 overflow-hidden rounded-full bg-[#C81D77]/15"
+              role="progressbar"
+              aria-label="Autoplay progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(autoplayProgress * 100)}
+            >
+              <div
+                className="h-full rounded-full bg-[#C81D77] transition-[width] duration-100"
+                style={{ width: `${autoplayProgress * 100}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-center text-[10px] font-bold tracking-[0.14em] text-neutral-600 tabular-nums">
+              {String(activeIndex + 1).padStart(2, '0')} /{' '}
+              {String(HAPPY_CLIENTS.length).padStart(2, '0')}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => swiperRef.current?.slideNext()}
+            aria-label="Next client review"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C81D77]/25 bg-white/80 text-[#C81D77] transition-colors hover:bg-[#C81D77] hover:text-white"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const swiper = swiperRef.current;
+              if (!swiper) return;
+
+              if (isPlaying) {
+                swiper.autoplay.stop();
+              } else {
+                swiper.autoplay.start();
+              }
+              setIsPlaying((playing) => !playing);
+            }}
+            aria-label={isPlaying ? 'Pause autoplay' : 'Play autoplay'}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C81D77]/25 bg-white/80 text-[#C81D77] transition-colors hover:bg-[#C81D77] hover:text-white"
+          >
+            {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Desktop: Existing moving marquee */}
+      <div className="hidden md:block">
+        <div className="relative w-full overflow-hidden pb-3">
+          <div
+            className={`animate-trenza-marquee gap-5 sm:gap-6 px-4 sm:px-6 ${
+              isPaused ? 'is-paused' : ''
+            }`}
+            style={
+              isPaused
+                ? { transform: `translate3d(-${activeOffset * 404}px, 0, 0)` }
+                : undefined
+            }
+          >
+            {loopedReviews.map((review, idx) => (
+              <ReviewCard key={`${review.id}-${idx}`} review={review} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <style jsx global>{`
+        .reviews-coverflow .swiper-slide {
+          scale: 0.9;
+          opacity: 0.6;
+          transition: scale 300ms ease, opacity 300ms ease;
+        }
+
+        .reviews-coverflow .swiper-slide-active {
+          scale: 1;
+          opacity: 1;
+        }
+      `}</style>
     </section>
   );
 }

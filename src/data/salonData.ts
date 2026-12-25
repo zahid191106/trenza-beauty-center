@@ -17,7 +17,7 @@ export const SALON_INFO = {
 
 const WHATSAPP_NUMBER = SALON_INFO.mobileNumber.replace(/\D/g, '');
 
-/////////// Series of Featured Services //////////
+/////////// Series of Popular Services //////////
 export interface FeaturedService {
   id: string;
   title: string;
@@ -28,32 +28,39 @@ export interface FeaturedService {
 
 export const FEATURED_SERVICES: FeaturedService[] = [
   {
-    id: 'hair-care',
+    id: 'nails',
+    title: 'NAILS',
+    description: 'Nail extensions, manicures, pedicures, and custom nail art.',
+    image: '/images/s-2.png',
+    imageAlt: 'Nail services at TRENZA Beauty Center',
+  },
+  {
+    id: 'hair',
     title: 'HAIR',
     description: 'Hair treatments, coloring, cuts, and hairstyles.',
     image: '/images/s-1.png',
     imageAlt: 'Hair services at TRENZA Beauty Center',
   },
   {
-    id: 'nails-and-lashes',
-    title: 'NAILS & LASHES',
-    description: 'Nail extensions, nail art, and eyelash extensions.',
-    image: '/images/s-2.png',
-    imageAlt: 'Nail and eyelash services at TRENZA Beauty Center',
+    id: 'moroccan-bath-massage',
+    title: 'MOROCCAN BATH & MASSAGE',
+    description: 'Traditional Moroccan bath experiences and relaxing massage treatments.',
+    image: '/images/shop-4.webp',
+    imageAlt: 'Moroccan bath and massage services at TRENZA Beauty Center',
   },
   {
-    id: 'skin-care',
-    title: 'SKIN & BEAUTY',
-    description: 'Facial treatments, waxing, and threading.',
+    id: 'facial',
+    title: 'FACIAL',
+    description: 'Cleansing, hydrating, and brightening facial treatments.',
     image: '/images/s-3.png',
     imageAlt: 'Facial treatment at TRENZA Beauty Center',
   },
   {
-    id: 'spa-and-wellness',
-    title: 'SPA & WELLNESS',
-    description: 'Japanese headspa massage, Moroccan bath, and massage.',
-    image: '/images/s-2.png',
-    imageAlt: 'Spa and wellness services at TRENZA Beauty Center',
+    id: 'eyebrows-micro-shading',
+    title: 'EYEBROWS (MICRO-SHADING)',
+    description: 'Soft, natural-looking micro-shading for defined and fuller eyebrows.',
+    image: '/images/slide-2.webp',
+    imageAlt: 'Eyebrow micro-shading service at TRENZA Beauty Center',
   },
 ];
 
@@ -63,6 +70,7 @@ export interface Stylist {
   name: string;
   role: string;
   image: string;
+  bio: string;
 }
 
 export const STYLISTS: Stylist[] = [
@@ -71,24 +79,28 @@ export const STYLISTS: Stylist[] = [
     name: 'PERRI JONAS',
     role: 'HAIR STYLIST',
     image: '/images/slide-4.webp',
+    bio: 'Creative hair styling tailored to your look, style, and occasion.',
   },
   {
     id: 'airene-molly',
     name: 'AIRENE MOLLY',
     role: 'MAKE UP ARTIST',
     image: '/images/slide-3.webp',
+    bio: 'Makeup looks thoughtfully matched to your personal style and occasion.',
   },
   {
     id: 'alexi-allen',
     name: 'ALEXI ALLEN',
     role: 'MASSAGE SPECIALIST',
     image: '/images/slide-2.webp',
+    bio: 'Relaxing massage sessions focused on comfort and well-being.',
   },
   {
     id: 'sofia-kelly',
     name: 'SOFIA KELLY',
     role: 'MASSAGE SPECIALIST',
     image: '/images/slide-1.webp',
+    bio: 'Personalized massage care to help you unwind and feel restored.',
   },
 ];
 
@@ -374,7 +386,7 @@ export const ABOUT_TRENZA = {
   ] satisfies AboutHighlight[],
 };
 
-////////// Popular Services Section Data /////////////
+////////// Services Section Data /////////////
 export type MenuCategory =
   | 'All'
   | 'Hair'

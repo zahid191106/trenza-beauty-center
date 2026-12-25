@@ -66,7 +66,7 @@ export default function ContactSection() {
             {/* Left Column: Heading, Intro & 4 Circular Icon Rows */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <h2 className="font-logo text-2xl sm:text-3xl  font-bold tracking-tight text-neutral-900 leading-tight">
+                <h2 className="text-2xl sm:text-3xl  font-bold tracking-tight text-neutral-900 leading-tight">
                   Visit Our Salon or{' '}
                   <span className="text-dark-pink">Reach Out</span>
                 </h2>

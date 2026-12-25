@@ -47,7 +47,7 @@ export default function AboutUsPage() {
           <p className="mb-3 font-logo-sub text-[11px] font-bold uppercase tracking-[0.28em] text-dark-pink">
             Our Story
           </p>
-          <h1 className="mx-auto max-w-3xl font-logo text-4xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-neutral-900 sm:text-5xl lg:text-[64px]">
+          <h1 className="mx-auto max-w-3xl text-4xl font-bold uppercase leading-[1.08] tracking-[0.04em] text-neutral-900 sm:text-5xl lg:text-[64px]">
             Coming Soon
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-neutral-600 sm:text-base">

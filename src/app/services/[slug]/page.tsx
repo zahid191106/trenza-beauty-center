@@ -112,7 +112,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-dark-pink">
                     {service.category}
                   </p>
-                  <h1 className="font-logo text-3xl sm:text-4xl font-bold text-neutral-900 uppercase leading-tight">
+                  <h1 className="text-3xl sm:text-4xl font-bold text-neutral-900 uppercase leading-tight">
                     {service.name}
                   </h1>
                 </div>

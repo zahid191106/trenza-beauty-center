@@ -53,7 +53,7 @@ export default function ServicesPage() {
               <p className="font-logo-sub text-[11px] font-bold tracking-[0.24em] uppercase text-dark-pink mb-1.5">
                 Full Treatment Menu
               </p>
-              <h1 className="font-logo text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-wide text-neutral-900 uppercase leading-none">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-wide text-neutral-900 uppercase leading-none">
                 Our Services
               </h1>
               <p className="text-xs sm:text-sm text-neutral-500 mt-3 max-w-xl">

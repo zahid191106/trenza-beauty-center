@@ -36,7 +36,7 @@ export default function AboutTrenzaSection() {
               className="h-14 sm:h-30 w-0.5 bg-dark-pink/80 shrink-0"
             />
             <div className="flex flex-col gap-4">
-              <h2 className="font-logo font-semibold text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 uppercase">
+              <h2 className="font-semibold text-3xl sm:text-4xl lg:text-[42px] text-neutral-900 uppercase">
                 ABOUT <span className="text-dark-pink">Trenza</span>
               </h2>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg md:ml-4">

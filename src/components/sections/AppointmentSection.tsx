@@ -66,7 +66,7 @@ export default function BookingSection() {
               className="h-11 sm:h-30 w-0.5 bg-dark-pink shrink-0"
             />
             <div className="flex flex-col gap-4">
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-logo font-semibold tracking-tight text-neutral-800 uppercase">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-neutral-800 uppercase">
                 Book Your Beauty <span className="text-dark-pink block mt-1">Appointment</span>
               </h2>
               <p className="text-sm sm:text-base ml-5 text-neutral-600 leading-relaxed max-w-xl">

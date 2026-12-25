@@ -4,6 +4,7 @@ import {
   BlogSection,
   ContactSection,
   HeroSlider,
+  HomeServiceSection,
   PopularServices,
   PricingSection,
   PromotionSection,
@@ -21,6 +22,7 @@ export default function Home() {
       </div>
       <AboutSection />
       <ServicesSection />
+      <HomeServiceSection />
       <PopularServices />
       <PromotionSection />
       <PricingSection />
