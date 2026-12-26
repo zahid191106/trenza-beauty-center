@@ -10,9 +10,9 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about-us' },
   { label: 'Services', href: '/services' },
-  { label: 'Gallery', href: '/gallery' },
   { label: 'Stylists', href: '/stylists' },
   { label: 'Visit Us', href: '/contact' },
+  { label: 'Blogs', href: '/blogs' },
 ];
 
 interface NavbarProps {

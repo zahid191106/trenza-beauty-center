@@ -10,6 +10,8 @@ export { default as ReviewsSection } from "./sections/ReviewsSection";
 export { default as BlogSection } from "./sections/BlogSection";
 export { default as PricingSection } from "./sections/PricingSection";
 export { default as ContactSection } from "./sections/ContactSection";
+export { default as FaqSection } from "./sections/FaqSection";
+export { default as LookbookSection } from "./sections/LookbookSection";
 export { default as TeamSection } from "./sections/TeamSection";
 export { default as WhyUsSection } from "./sections/WhyUsSection";
 export { default as PopularServices } from "./sections/PopularServices";

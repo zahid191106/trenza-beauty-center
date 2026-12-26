@@ -1,8 +1,91 @@
 'use client';
 
+import { motion, useScroll, useTransform } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
+import { useRef } from 'react';
 import { BLOG_POSTS } from '@/data/salonData';
 
+function MobileStackedBlogCard({
+  post,
+  index,
+  count,
+  scrollYProgress,
+}: {
+  post: (typeof BLOG_POSTS)[number];
+  index: number;
+  count: number;
+  scrollYProgress: MotionValue<number>;
+}) {
+  const targetScale = 1 - (count - index) * 0.04;
+  const scale = useTransform(
+    scrollYProgress,
+    [index * 0.25, 1],
+    [1, targetScale]
+  );
+
+  return (
+    <motion.div
+      style={{
+        top: `calc(96px + ${index * 16}px)`,
+        scale,
+        zIndex: index + 1,
+        transformOrigin: 'top center',
+      }}
+      className="sticky"
+    >
+      <article className="flex flex-col overflow-hidden rounded-3xl border border-[#C81D77]/15 bg-[#FCE7F0] p-3 shadow-md">
+        <div className="aspect-16/10 w-full overflow-hidden rounded-2xl bg-light-color">
+          <img
+            src={post.image}
+            alt={post.imageAlt}
+            className="h-full w-full rounded-2xl object-cover object-center"
+          />
+        </div>
+
+        <div className="flex flex-1 flex-col justify-between p-3">
+          <div>
+            <h3 className="mb-2.5 text-base font-extrabold uppercase tracking-wide text-neutral-800">
+              {post.title}
+            </h3>
+            <p className="mb-5 text-sm leading-relaxed text-neutral-600">
+              {post.excerpt}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-pink-color/40 bg-white">
+                <img
+                  src={post.authorAvatar}
+                  alt={post.authorName}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <span className="truncate text-xs font-bold uppercase tracking-wider text-neutral-700">
+                {post.authorName}
+              </span>
+            </div>
+
+            <a
+              href={post.href}
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C81D77] px-5 py-2.5 text-xs font-bold tracking-wider text-white transition-colors hover:bg-dark-pink-hover"
+            >
+              READ MORE
+            </a>
+          </div>
+        </div>
+      </article>
+    </motion.div>
+  );
+}
+
 export default function BlogsSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
   return (
     <section
       id="blogs"
@@ -36,8 +119,24 @@ export default function BlogsSection() {
           </div>
         </div>
 
-        {/* 3-Column Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+        {/* Mobile: Scroll-driven sticky blog card stack */}
+        <div
+          ref={containerRef}
+          className="block space-y-8 pb-24 md:hidden"
+        >
+          {BLOG_POSTS.map((post, index) => (
+            <MobileStackedBlogCard
+              key={post.id}
+              post={post}
+              index={index}
+              count={BLOG_POSTS.length}
+              scrollYProgress={scrollYProgress}
+            />
+          ))}
+        </div>
+
+        {/* Desktop: 3-column blog grid */}
+        <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-7">
           {BLOG_POSTS.map((post) => (
             <article
               key={post.id}

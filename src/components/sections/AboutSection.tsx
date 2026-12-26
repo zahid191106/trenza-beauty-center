@@ -1,6 +1,8 @@
 'use client';
 
-import { MessageCircle, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { MessageCircle } from 'lucide-react';
 import {
   ABOUT_TRENZA,
   SALON_INFO,
@@ -8,10 +10,12 @@ import {
 } from '@/data/salonData';
 
 export default function AboutTrenzaSection() {
+  const [isStoryExpanded, setIsStoryExpanded] = useState(false);
+
   return (
     <section
       id="about"
-      className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="relative py-16 pb-24 sm:py-20 lg:py-24 md:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
       {/* Decorative Leaf Accents from public/images */}
       <img
@@ -28,8 +32,135 @@ export default function AboutTrenzaSection() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="block pb-2 md:hidden">
+          <div className="mb-6 flex items-start gap-4">
+            <span
+              aria-hidden="true"
+              className="mt-1 h-14 w-0.5 shrink-0 bg-[#C81D77]"
+            />
+            <div>
+              <h2 className="text-3xl font-semibold uppercase leading-tight text-neutral-900">
+                ABOUT <span className="text-[#C81D77]">Trenza</span>
+              </h2>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600">
+                {ABOUT_TRENZA.lead}
+              </p>
+            </div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lg"
+          >
+            <img
+              src={ABOUT_TRENZA.image}
+              alt={ABOUT_TRENZA.imageAlt}
+              className="h-full w-full object-cover object-center"
+            />
+            <span className="absolute right-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full border border-white/40 bg-white/80 px-3 py-2 text-[10px] font-semibold leading-tight text-neutral-800 shadow-sm backdrop-blur-md sm:text-xs">
+              Taghreed Tower • Beside Al Wahda Mall
+            </span>
+            <span className="absolute bottom-3 left-3 rounded-full border border-white/40 bg-white/80 px-3 py-2 text-[10px] font-semibold text-neutral-800 shadow-sm backdrop-blur-md sm:text-xs">
+              Tamara &amp; Tabby Available
+            </span>
+          </motion.div>
+
+          <div className="-mt-8 relative z-10 mx-2 rounded-3xl border border-[#C81D77]/15 bg-white/95 p-6 shadow-md backdrop-blur-xl">
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full text-sm font-bold uppercase tracking-[0.16em] text-dark-pink">
+              <img src="images/monogram.png" alt="" className="h-full w-6" />
+              {ABOUT_TRENZA.eyebrow}
+            </div>
+
+            <h3 className="text-xl font-extrabold uppercase leading-snug tracking-tight text-neutral-800">
+              {SALON_INFO.tagline}
+            </h3>
+
+            <motion.div
+              initial={false}
+              animate={{ height: isStoryExpanded ? 'auto' : '4.5rem' }}
+              transition={{ duration: 0.35, ease: 'easeInOut' }}
+              className="mt-3 overflow-hidden"
+            >
+              <p
+                className={`text-sm leading-6 text-neutral-600 ${
+                  isStoryExpanded ? '' : 'line-clamp-3'
+                }`}
+              >
+                {ABOUT_TRENZA.body}
+              </p>
+            </motion.div>
+            <button
+              type="button"
+              aria-expanded={isStoryExpanded}
+              onClick={() => setIsStoryExpanded((expanded) => !expanded)}
+              className="mt-2 text-sm font-bold text-[#C81D77]"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isStoryExpanded ? 'show-less' : 'read-more'}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.15 }}
+                  className="inline-block"
+                >
+                  {isStoryExpanded ? 'Show less ↑' : 'Read more ↓'}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+
+            <motion.div
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.1 },
+                },
+              }}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-5 grid grid-cols-3 gap-2"
+            >
+              {ABOUT_TRENZA.highlights.map((item) => (
+                <motion.div
+                  key={item.label}
+                  variants={{
+                    hidden: { opacity: 0, y: 12 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.35, ease: 'easeOut' },
+                    },
+                  }}
+                  className="rounded-2xl bg-[#FCE7F0]/60 p-3 text-center"
+                >
+                  <div className="text-base font-extrabold text-dark-pink">
+                    {item.value}
+                  </div>
+                  <div className="mt-0.5 text-[10px] font-semibold leading-tight text-neutral-500">
+                    {item.label}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <a
+              href={getWhatsAppBookingUrl({ service: 'Salon Consultation' })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-pink px-5 py-4 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
+            >
+              <MessageCircle className="h-5 w-5" />
+              BOOK ON WHATSAPP
+            </a>
+          </div>
+        </div>
+
         {/* Header Row: Vertical Rule + Title + Two-line Copy */}
-        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-12 sm:mb-14">
+        <div className="hidden md:flex md:flex-row md:items-center md:gap-6 mb-12 sm:mb-14">
           <div className="flex items-center gap-4 sm:gap-5 shrink-0">
             <span
               aria-hidden="true"
@@ -49,7 +180,7 @@ export default function AboutTrenzaSection() {
         </div>
 
         {/* Two-Column Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Leaf-Framed Studio Photo */}
           <div className="lg:col-span-6">
             <div className="relative rounded-tl-[40px] rounded-br-[40px] rounded-tr-sm rounded-bl-sm border border-pink-color/40 pink-shadow overflow-hidden bg-light-color aspect-4/3">

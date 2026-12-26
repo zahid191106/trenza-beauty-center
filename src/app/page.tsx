@@ -3,8 +3,10 @@ import {
   AppointmentSection,
   BlogSection,
   ContactSection,
+  FaqSection,
   HeroSlider,
   HomeServiceSection,
+  LookbookSection,
   PopularServices,
   PricingSection,
   PromotionSection,
@@ -28,9 +30,11 @@ export default function Home() {
       <PricingSection />
       <WhyUsSection />
       <TeamSection />
+      <LookbookSection />
       <ReviewsSection />
       <AppointmentSection />
       <BlogSection />
+      <FaqSection />
       <ContactSection />
     </main>
   );

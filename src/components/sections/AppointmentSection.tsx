@@ -1,7 +1,15 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { Calendar, Check, Clock, MapPin, MessageCircle } from 'lucide-react';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import {
+  Calendar,
+  Check,
+  ChevronDown,
+  Clock,
+  MapPin,
+  MessageCircle,
+} from 'lucide-react';
 import {
   BOOKING_SERVICES,
   BOOKING_STYLISTS,
@@ -17,6 +25,9 @@ export default function BookingSection() {
   const [stylist, setStylist] = useState<string>(BOOKING_STYLISTS[0]);
   const [date, setDate] = useState('');
   const [timeSlot, setTimeSlot] = useState<string>(BOOKING_TIME_SLOTS[1]);
+  const [mobileStep, setMobileStep] = useState(1);
+  const [isMobileTicketExpanded, setIsMobileTicketExpanded] = useState(true);
+  const [mobileValidationMessage, setMobileValidationMessage] = useState('');
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,6 +47,21 @@ export default function BookingSection() {
       '_blank',
       'noopener,noreferrer'
     );
+  };
+
+  const handleMobileSubmit = (e: FormEvent<HTMLFormElement>) => {
+    if (!name.trim() || !date) {
+      e.preventDefault();
+      setMobileStep(2);
+      setMobileValidationMessage(
+        !name.trim()
+          ? 'Please enter your name before booking.'
+          : 'Please choose a date before booking.'
+      );
+      return;
+    }
+
+    handleSubmit(e);
   };
 
   return (
@@ -77,7 +103,339 @@ export default function BookingSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <form
+          onSubmit={handleMobileSubmit}
+          className="md:hidden bg-white/90 backdrop-blur-sm rounded-tl-[30px] rounded-br-[30px] rounded-tr-xl rounded-bl-xl border border-pink-color/40 pink-shadow p-4 pb-24 space-y-5"
+        >
+          <div className="relative overflow-hidden rounded-2xl border border-dashed border-[#C81D77]/25 bg-[#fdf2f7]/80 p-4">
+            <span
+              aria-hidden="true"
+              className="absolute -left-2 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-white"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -right-2 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-white"
+            />
+            <button
+              type="button"
+              aria-expanded={isMobileTicketExpanded}
+              onClick={() => setIsMobileTicketExpanded((expanded) => !expanded)}
+              className="flex w-full items-center justify-between gap-3 text-left"
+            >
+              <span className="flex min-w-0 items-center gap-2.5">
+                <img
+                  src="/images/monogram.png"
+                  alt=""
+                  className="h-auto w-11 shrink-0"
+                />
+                <span className="min-w-0">
+                  <span className="block font-logo text-xl font-bold leading-none text-neutral-900">
+                    {SALON_INFO.brandTitle}
+                  </span>
+                  <span className="font-logo-sub mt-1 block text-[10px] uppercase tracking-wide text-dark-pink">
+                    {SALON_INFO.brandSubtitle}
+                  </span>
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className="rounded-full border border-pink-color/50 bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-dark-pink">
+                  WA Pass
+                </span>
+                <motion.span
+                  animate={{ rotate: isMobileTicketExpanded ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="text-dark-pink"
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </motion.span>
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isMobileTicketExpanded && (
+                <motion.dl
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 overflow-hidden border-t border-dashed border-[#C81D77]/25 pt-3"
+                >
+                  {[
+                    { label: 'Service', value: service },
+                    { label: 'Stylist', value: stylist },
+                    {
+                      label: 'Date & Time',
+                      value: `${date || 'Select date'} · ${timeSlot}`,
+                    },
+                    { label: 'Guest', value: name.trim() || 'Your name' },
+                  ].map(({ label, value }) => (
+                    <div key={label} className="min-w-0">
+                      <dt className="text-[9px] font-bold uppercase tracking-widest text-dark-pink/75">
+                        {label}
+                      </dt>
+                      <dd className="mt-0.5 truncate text-xs font-semibold text-neutral-700">
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.span
+                            key={value}
+                            initial={{ opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.18 }}
+                            className="block truncate"
+                          >
+                            {value}
+                          </motion.span>
+                        </AnimatePresence>
+                      </dd>
+                    </div>
+                  ))}
+                </motion.dl>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <LayoutGroup id="mobile-booking-steps">
+            <div className="grid grid-cols-3 gap-1 rounded-xl bg-pink-50 p-1">
+              {[
+                { number: 1, label: 'Service' },
+                { number: 2, label: 'Details' },
+                { number: 3, label: 'Time' },
+              ].map(({ number, label }) => (
+                <button
+                  key={number}
+                  type="button"
+                  onClick={() => setMobileStep(number)}
+                  aria-current={mobileStep === number ? 'step' : undefined}
+                  className={`relative flex min-h-10 items-center justify-center gap-1 rounded-lg px-1.5 text-[11px] font-semibold transition-colors ${
+                    mobileStep === number
+                      ? 'text-dark-pink'
+                      : 'text-neutral-500'
+                  }`}
+                >
+                  {mobileStep === number && (
+                    <motion.span
+                      layoutId="bookingStepPill"
+                      className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 30,
+                      }}
+                    />
+                  )}
+                  <span className="relative z-10">{number}.</span>
+                  <span className="relative z-10">{label}</span>
+                </button>
+              ))}
+            </div>
+          </LayoutGroup>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={mobileStep}
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -16 }}
+              transition={{ duration: 0.2 }}
+            >
+              {mobileStep === 1 && (
+                <div>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-dark-pink">
+                    1. Service
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    {BOOKING_SERVICES.map((item) => {
+                      const selected = service === item;
+                      return (
+                        <motion.button
+                          key={item}
+                          type="button"
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => setService(item)}
+                          className={`flex min-h-11 items-center justify-between gap-1 rounded-xl border px-2.5 py-2 text-left font-semibold transition-colors ${
+                            selected
+                              ? 'border-[#C81D77] bg-[#C81D77]/[0.07] text-neutral-900'
+                              : 'border-pink-color/35 bg-white text-neutral-600'
+                          }`}
+                        >
+                          <span>{item}</span>
+                          {selected && (
+                            <Check className="h-4 w-4 shrink-0 text-dark-pink" />
+                          )}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileStep(2)}
+                    className="mt-4 w-full rounded-xl bg-dark-pink px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-dark-pink-hover"
+                  >
+                    Continue to Details →
+                  </button>
+                </div>
+              )}
+
+              {mobileStep === 2 && (
+                <div className="space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-dark-pink">
+                    2. Guest &amp; Stylist
+                  </h3>
+                  <div>
+                    <label
+                      htmlFor="mobile-pass-name"
+                      className="mb-1 block text-xs font-semibold text-neutral-700"
+                    >
+                      Your name
+                    </label>
+                    <input
+                      id="mobile-pass-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        setMobileValidationMessage('');
+                      }}
+                      placeholder="Your name"
+                      className="h-11 w-full rounded-xl border border-pink-color/50 px-3.5 text-sm focus:border-dark-pink focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="mobile-pass-stylist"
+                      className="mb-1 block text-xs font-semibold text-neutral-700"
+                    >
+                      Stylist
+                    </label>
+                    <select
+                      id="mobile-pass-stylist"
+                      value={stylist}
+                      onChange={(e) => setStylist(e.target.value)}
+                      className="h-11 w-full rounded-xl border border-pink-color/50 bg-white px-3.5 text-sm focus:border-dark-pink focus:outline-none"
+                    >
+                      {BOOKING_STYLISTS.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="mobile-pass-date"
+                      className="mb-1 block text-xs font-semibold text-neutral-700"
+                    >
+                      Date
+                    </label>
+                    <div className="relative">
+                      <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dark-pink/70" />
+                      <input
+                        id="mobile-pass-date"
+                        type="date"
+                        required
+                        value={date}
+                        onChange={(e) => {
+                          setDate(e.target.value);
+                          setMobileValidationMessage('');
+                        }}
+                        className="h-11 w-full rounded-xl border border-pink-color/50 pl-9 pr-3 text-sm focus:border-dark-pink focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  {mobileValidationMessage && (
+                    <p role="alert" className="text-sm text-dark-pink">
+                      {mobileValidationMessage}
+                    </p>
+                  )}
+                  <div className="flex gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setMobileStep(1)}
+                      className="min-h-11 flex-1 rounded-xl border border-pink-color/40 px-3 text-sm font-semibold text-neutral-600"
+                    >
+                      ← Back
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!name.trim() || !date) {
+                          setMobileValidationMessage(
+                            !name.trim()
+                              ? 'Please enter your name to continue.'
+                              : 'Please choose a date to continue.'
+                          );
+                          return;
+                        }
+                        setMobileValidationMessage('');
+                        setMobileStep(3);
+                      }}
+                      className="min-h-11 flex-[2] rounded-xl bg-dark-pink px-3 text-sm font-bold text-white"
+                    >
+                      Continue to Time →
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {mobileStep === 3 && (
+                <div>
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-dark-pink">
+                    3. Time Slot &amp; Confirm
+                  </h3>
+                  <div className="grid grid-cols-2 gap-2">
+                    {BOOKING_TIME_SLOTS.map((slot) => {
+                      const selected = timeSlot === slot;
+                      return (
+                        <motion.button
+                          key={slot}
+                          type="button"
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => setTimeSlot(slot)}
+                          className={`min-h-11 rounded-xl border px-3 py-2 text-sm font-bold transition-colors ${
+                            selected
+                              ? 'border-[#C81D77] bg-[#C81D77] text-white'
+                              : 'border-pink-color/40 bg-white text-neutral-700'
+                          }`}
+                        >
+                          {slot}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-4 space-y-2 rounded-xl bg-pink-50/80 p-3 text-xs text-neutral-600">
+                    <p className="flex items-center gap-2 font-semibold">
+                      <Clock className="h-4 w-4 shrink-0 text-dark-pink" />
+                      {SALON_CONTACT.hours}
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-dark-pink" />
+                      <span>{SALON_CONTACT.location}</span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileStep(2)}
+                    className="mt-3 min-h-11 w-full rounded-xl border border-pink-color/40 text-sm font-semibold text-neutral-600"
+                  >
+                    ← Back
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          <motion.button
+            type="submit"
+            whileTap={{ scale: 0.98 }}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-md rounded-bl-md bg-dark-pink px-4 py-3.5 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
+          >
+            <MessageCircle className="h-4 w-4 fill-current" />
+            Open WhatsApp Booking
+          </motion.button>
+        </form>
+
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-12 gap-7 items-stretch">
           {/* Left: Salon Appointment Card (Perforated Look) */}
           <form
             onSubmit={handleSubmit}

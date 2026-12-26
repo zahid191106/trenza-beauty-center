@@ -144,7 +144,7 @@ export default function MenuPricesSection() {
             centeredSlides={true}
             spaceBetween={14}
             grabCursor={true}
-            pagination={{ clickable: true }}
+            // pagination={{ clickable: true }}
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
