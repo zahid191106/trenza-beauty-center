@@ -13,27 +13,29 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperInstance } from 'swiper';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
-import { HAPPY_CLIENTS, type ClientReview } from '@/data/salonData';
+import { trenzaReviews, type SalonReview } from '@/data/salonData';
 
-function ReviewCard({ review }: { review: ClientReview }) {
+function ReviewCard({ review }: { review: SalonReview }) {
+  // const reviewLabel = review.stylist ? `STYLIST: ${review.stylist}` : review.service;
+
   return (
     <article className="w-[86vw] sm:w-90 md:w-95 shrink-0  rounded-tl-3xl rounded-br-3xl rounded-tr-sm rounded-bl-xs  shadow-[inset_0_0_24px_rgba(221,153,190,0.28),inset_0_0_10px_rgba(247,220,226,0.55),0_2px_10px_rgba(190,64,142,0.14)] overflow-hidden flex flex-col">
       {/* Top Row: Leaf Portrait + Name & Stylist */}
       <div className="flex items-center gap-4 px-4 pt-4 pb-3.5">
         <div className="w-19 h-19 shrink-0 rounded-tl-[20px] rounded-br-xl rounded-tr-sm rounded-bl-sm overflow-hidden bg-light-color border border-dark-pink">
           <img
-            src={review.avatar}
-            alt={review.clientName}
+            src={review.avatarUrl}
+            alt={review.name}
             className="w-full h-full object-cover object-top"
           />
         </div>
 
         <div className="min-w-0">
           <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-neutral-800 uppercase truncate">
-            {review.clientName}
+            {review.name}
           </h3>
           <p className="text-xs font-semibold tracking-[0.08em] text-neutral-500 uppercase mt-0.5 truncate">
-            {review.styledBy}
+            {review.service}
           </p>
         </div>
       </div>
@@ -41,14 +43,16 @@ function ReviewCard({ review }: { review: ClientReview }) {
       {/* Bottom Quote Area */}
       <div className="px-5 pb-5 pt-3 border-t border-dark-pink flex-1">
         <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-          {review.quote}
+          {review.comment}
         </p>
       </div>
     </article>
   );
 }
 
-function MobileReviewCard({ review }: { review: ClientReview }) {
+function MobileReviewCard({ review }: { review: SalonReview }) {
+  // const reviewLabel = review.stylist ? `STYLIST: ${review.stylist}` : review.service;
+
   return (
     <article className="rounded-3xl border border-[#C81D77]/15 bg-white/85 p-6 shadow-md backdrop-blur-md">
       <div className="flex items-start justify-between">
@@ -60,9 +64,9 @@ function MobileReviewCard({ review }: { review: ClientReview }) {
         </span>
         <div
           className="flex items-center gap-0.5 pt-1"
-          aria-label="5 out of 5 stars"
+          aria-label={`${review.rating} out of 5 stars`}
         >
-          {Array.from({ length: 5 }, (_, index) => (
+          {Array.from({ length: review.rating }, (_, index) => (
             <Star
               key={index}
               className="h-4 w-4 fill-[#C59B4E] text-[#C59B4E]"
@@ -72,21 +76,21 @@ function MobileReviewCard({ review }: { review: ClientReview }) {
       </div>
 
       <blockquote className="mt-5 min-h-32 text-base italic leading-relaxed text-neutral-800">
-        “{review.quote}”
+        “{review.comment}”
       </blockquote>
 
       <footer className="mt-6 flex items-center gap-3 border-t border-[#C81D77]/20 pt-4">
         <img
-          src={review.avatar}
+          src={review.avatarUrl}
           alt=""
           className="h-12 w-12 shrink-0 rounded-xl object-cover"
         />
         <div className="min-w-0">
           <p className="truncate text-sm font-extrabold tracking-wide text-neutral-900 uppercase">
-            {review.clientName}
+            {review.name}
           </p>
           <p className="mt-1 truncate text-[10px] font-bold tracking-[0.1em] text-[#C81D77] uppercase">
-            {review.styledBy}
+            {review.service}
           </p>
         </div>
       </footer>
@@ -103,11 +107,11 @@ export default function HappyClientsSection() {
   const swiperRef = useRef<SwiperInstance | null>(null);
 
   // Duplicate list once for seamless continuous horizontal motion
-  const loopedReviews = [...HAPPY_CLIENTS, ...HAPPY_CLIENTS];
+  const loopedReviews = [...trenzaReviews, ...trenzaReviews];
 
   const handleStep = (direction: -1 | 1) => {
     setIsPaused(true);
-    setActiveOffset((prev) => (prev + direction + HAPPY_CLIENTS.length) % HAPPY_CLIENTS.length);
+    setActiveOffset((prev) => (prev + direction + trenzaReviews.length) % trenzaReviews.length);
   };
 
   return (
@@ -237,7 +241,7 @@ export default function HappyClientsSection() {
               }}
               className="reviews-coverflow w-full overflow-visible"
             >
-              {HAPPY_CLIENTS.map((review) => (
+              {trenzaReviews.map((review) => (
                 <SwiperSlide key={review.id} className="h-auto">
                   <MobileReviewCard review={review} />
                 </SwiperSlide>
@@ -271,7 +275,7 @@ export default function HappyClientsSection() {
             </div>
             <p className="mt-1.5 text-center text-[10px] font-bold tracking-[0.14em] text-neutral-600 tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
-              {String(HAPPY_CLIENTS.length).padStart(2, '0')}
+              {String(trenzaReviews.length).padStart(2, '0')}
             </p>
           </div>
           <button

@@ -14,13 +14,15 @@ function PricePlanCard({
 }) {
   return (
     <article
-      className={`relative ${mobile ? 'bg-[#FCE7F0]' : 'bg-'} rounded-tl-[28px] rounded-br-[28px] rounded-tr-md rounded-bl-md ${
+      className={`relative h-full rounded-3xl border border-[#C81D77]/15 p-6 shadow-md flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
         plan.featured
-          ? 'border-dark-pink/60 bg-linear-to-b from-light-color/45 via-white to-white'
-          : 'border-pink-color/35'
-      } pink-shadow p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1`}
+          ? 'bg-[#FCE7F0]/95'
+          : mobile
+            ? 'bg-[#FCE7F0]/95'
+            : 'bg-white/75 backdrop-blur-sm'
+      }`}
     >
-      <div>
+      <div className="flex-1">
         <div className="flex items-start justify-between gap-3 pb-4 mb-5 border-b border-pink-color/30">
           <div>
             <h3 className="text-lg sm:text-xl font-extrabold tracking-wide text-neutral-800 uppercase">
@@ -36,22 +38,17 @@ function PricePlanCard({
           )}
         </div>
 
-        <ul className="space-y-4">
+        <ul>
           {plan.items.map((item) => (
             <li
               key={item.name}
-              className="flex items-start justify-between gap-3 pb-3.5 border-b border-dashed border-pink-color/35 last:border-b-0 last:pb-0"
+              className="flex items-start justify-between gap-3 py-2 border-b border-[#C81D77]/10 last:border-none"
             >
-              <div className="min-w-0">
-                <span className="block text-sm font-bold text-neutral-800">
-                  {item.name}
-                </span>
-                <span className="block text-xs text-neutral-600 mt-0.5">
-                  {item.note}
-                </span>
-              </div>
+              <span className="min-w-0 text-sm font-bold text-neutral-800">
+                {item.name}
+              </span>
 
-              <span className="shrink-0 text-sm sm:text-[15px] font-extrabold text-dark-pink whitespace-nowrap">
+              <span className="whitespace-nowrap shrink-0 text-sm sm:text-[15px] font-semibold text-[#C81D77]">
                 {item.price}
               </span>
             </li>
@@ -59,23 +56,21 @@ function PricePlanCard({
         </ul>
       </div>
 
-      <div className="mt-7 pt-5 border-t border-pink-color/25">
-        <a
-          href={getWhatsAppBookingUrl({
-            service: `${plan.title} Price Plan`,
-          })}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`w-full inline-flex items-center justify-center gap-2 text-xs font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors ${
-            plan.featured
-              ? 'bg-dark-pink hover:bg-dark-pink-hover text-white'
-              : 'bg-light-color hover:bg-dark-pink text-dark-pink hover:text-white border border-pink-color/50'
-          }`}
-        >
-          <MessageCircle className="w-4 h-4" />
-          Book on WhatsApp
-        </a>
-      </div>
+      <a
+        href={getWhatsAppBookingUrl({
+          service: plan.title,
+        })}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`mt-auto w-full inline-flex items-center justify-center gap-2 text-xs font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-full transition-colors ${
+          plan.featured
+            ? 'bg-dark-pink hover:bg-dark-pink-hover text-white'
+            : 'bg-[#C81D77] hover:bg-dark-pink-hover text-white'
+        }`}
+      >
+        <MessageCircle className="w-4 h-4" />
+        Book on WhatsApp
+      </a>
     </article>
   );
 }
@@ -94,7 +89,7 @@ function MobileStackedPricePlan({
   const targetScale = 1 - (count - index) * 0.04;
   const scale = useTransform(
     scrollYProgress,
-    [index * 0.25, 1],
+    [index / count, 1],
     [1, targetScale]
   );
 
@@ -177,7 +172,7 @@ export default function PricePlansSection() {
         </div>
 
         {/* Desktop: 3-column price plan grid */}
-        <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+        <div className="hidden md:grid md:grid-cols-3 gap-6 items-stretch">
           {PRICE_PLANS.map((plan) => (
             <PricePlanCard key={plan.id} plan={plan} />
           ))}

@@ -75,32 +75,32 @@ export interface Stylist {
 
 export const STYLISTS: Stylist[] = [
   {
-    id: 'perri-jonas',
-    name: 'PERRI JONAS',
-    role: 'HAIR STYLIST',
-    image: '/images/slide-4.webp',
-    bio: 'Creative hair styling tailored to your look, style, and occasion.',
+    id: 'love-joy',
+    name: 'Love Joy',
+    role: 'Senior Nail Technician',
+    image: '/images/love-joy.webp',
+    bio: 'Creates polished manicures, nail extensions, and custom nail art tailored to each client.',
   },
   {
-    id: 'airene-molly',
-    name: 'AIRENE MOLLY',
-    role: 'MAKE UP ARTIST',
-    image: '/images/slide-3.webp',
-    bio: 'Makeup looks thoughtfully matched to your personal style and occasion.',
+    id: 'myla',
+    name: 'Myla',
+    role: 'Senior Hair Technician',
+    image: '/images/myla.webp',
+    bio: 'Specializes in modern haircuts, coloring, treatments, and occasion-ready hairstyles.',
   },
   {
-    id: 'alexi-allen',
-    name: 'ALEXI ALLEN',
-    role: 'MASSAGE SPECIALIST',
-    image: '/images/slide-2.webp',
-    bio: 'Relaxing massage sessions focused on comfort and well-being.',
+    id: 'analyn',
+    name: 'Analyn',
+    role: 'Moroccan Bath and Junior Hair Technician',
+    image: '/images/analyn.webp',
+    bio: 'Provides rejuvenating Moroccan bath treatments and professional hair care services.',
   },
   {
-    id: 'sofia-kelly',
-    name: 'SOFIA KELLY',
-    role: 'MASSAGE SPECIALIST',
-    image: '/images/slide-1.webp',
-    bio: 'Personalized massage care to help you unwind and feel restored.',
+    id: 'rasmiya',
+    name: 'Rasmiya',
+    role: 'Waxing and Threading Technician',
+    image: '/images/rasmiya.webp',
+    bio: 'Offers precise waxing and threading for smooth, clean, and naturally defined results.',
   },
 ];
 
@@ -180,46 +180,148 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 ////////////////// Client Reviews Section Data //////////////////
-export interface ClientReview {
+export interface SalonReview {
   id: string;
-  clientName: string;
-  styledBy: string;
-  quote: string;
-  avatar: string;
+  name: string;
+  avatarUrl: string;
+  rating: number;
+  date: string;
+  service: string;
+  stylist?: string;
+  comment: string;
 }
 
-export const HAPPY_CLIENTS: ClientReview[] = [
+export const trenzaGoogleSummary = {
+  businessName: 'Trenza Beauty Center Salon and Henna Lounge',
+  rating: 4.4,
+  totalReviews: 74,
+  googleMapsUrl: 'https://google.com',
+};
+
+export const trenzaReviews: SalonReview[] = [
   {
-    id: 'laura-helm',
-    clientName: 'LAURA HELM',
-    styledBy: 'STYLED BY: PERRI JONAS',
-    quote:
-      'TRENZA Beauty center has been providing me with a variety of services for quite some time, and I keep returning because their expertise.',
-    avatar: '/images/s-1.png',
+    id: 'rev-1',
+    name: 'Nikka Ila',
+    avatarUrl: '/images/reviews/rev-1.webp',
+    rating: 5,
+    date: '2 months ago',
+    service: 'Salon & Beauty Care',
+    comment:
+      'I had such a wonderful experience at Trenza Beauty Center! ❤️ The staff were very friendly, welcoming, and professional. I really appreciate how they made me feel comfortable and well taken care of throughout my visit.',
   },
   {
-    id: 'poly-grey',
-    clientName: 'POLY GREY',
-    styledBy: 'STYLED BY: PERRI JONAS',
-    quote:
-      'TRENZA Beauty center provided an incredible hair transformation for both me and my mother. Everything was extremely professional.',
-    avatar: '/images/s-2.png',
+    id: 'rev-2',
+    name: 'Aileen Almadin',
+    avatarUrl: '/images/reviews/rev-2.webp',
+    rating: 5,
+    date: 'a month ago',
+    service: 'Nail Art & Ambiance',
+    comment:
+      'Had such a wonderful experience here! The salon was super clean, the ambiance was totally perfect for me and relaxing, and it has a great vibe! The technician who made my nail art did an amazing job!',
   },
   {
-    id: 'sophia-alan',
-    clientName: 'SOPHIA ALAN',
-    styledBy: 'STYLED BY: PERRI JONAS',
-    quote:
-      "It's a fantastic experience, especially because I adore Perri Jonas's haircuts. They are incredibly kind people.",
-    avatar: '/images/s-3.png',
+    id: 'rev-3',
+    name: 'Hanane El Jebary',
+    avatarUrl: '/images/reviews/rev-3.webp',
+    rating: 5,
+    date: 'a month ago',
+    service: 'Full Salon Service',
+    comment:
+      'The salon mashallah has good service and a very clean environment. Everyone is professional from reception to staff. I recommend this salon.',
   },
   {
-    id: 'noor-mansoor',
-    clientName: 'NOOR MANSOOR',
-    styledBy: 'STYLED BY: AIRENE MOLLY',
-    quote:
-      'My bridal glow and soft-glam makeup lasted all evening without creasing. The pink and gold studio feels so calm and spotless.',
-    avatar: '/images/s-2.png',
+    id: 'rev-4',
+    name: 'Shreejana Sagar Shrestha',
+    avatarUrl: '/images/reviews/rev-4.webp',
+    rating: 5,
+    date: 'a month ago',
+    service: 'Eyebrow Threading',
+    comment:
+      'This was my first visit and the staff doing my eyebrows was very excellent and well behaved ♥️ She is very kind and cooperative—every staff member is good ♥️ Thank you for the good service!',
+  },
+  {
+    id: 'rev-5',
+    name: 'Jodi Ahmed',
+    avatarUrl: '/images/reviews/rev-5.webp',
+    rating: 5,
+    date: '5 months ago',
+    service: 'Hair Protein Treatment',
+    comment:
+      'One of the best salons in Abu Dhabi. Honestly, the cleanliness and attention to detail are outstanding. I tried their hair protein treatment, and it was amazing—the work was superb, and their prices are very reasonable.',
+  },
+  {
+    id: 'rev-6',
+    name: 'Noam Omar',
+    avatarUrl: '/images/reviews/rev-6.webp',
+    rating: 5,
+    date: '7 months ago',
+    service: 'Hair Coloring & Nails',
+    stylist: 'Fatima',
+    comment:
+      "Honestly, I went to their salon and their work was excellent. Fatima, the Moroccan hairdresser, did my hair coloring there. I'm very happy with their work, cleanliness, and hospitality.",
+  },
+  {
+    id: 'rev-7',
+    name: 'Asma Lallam',
+    avatarUrl: '/images/reviews/rev-7.webp',
+    rating: 5,
+    date: '7 months ago',
+    service: 'Hair Mask & Treatment',
+    stylist: 'Azziza & Fatma',
+    comment:
+      'It was an amazing experience! I did a hair mask and the result was wonderful. The service was excellent, especially Azziza and Fatma—they were so kind and very professional.',
+  },
+  {
+    id: 'rev-8',
+    name: 'Noora Ahmed',
+    avatarUrl: '/images/reviews/rev-8.webp',
+    rating: 5,
+    date: '6 months ago',
+    service: 'Hairstyle & Henna Makeup',
+    comment:
+      'Good experience, I loved my hairstyle and the makeup for my friend’s henna. Thank you! 🤍🤍',
+  },
+  {
+    id: 'rev-9',
+    name: 'Feryal Hamadeh',
+    avatarUrl: '/images/reviews/rev-9.webp',
+    rating: 5,
+    date: 'a year ago',
+    service: 'Haircut, Coloring & Blow-Dry',
+    stylist: 'Nouzha',
+    comment:
+      'The salon was exceptionally well-maintained and clean. I especially want to mention the wonderful work of Ms. Nouzha, who does amazing haircuts, coloring, and blow-dries. Highly recommended!',
+  },
+  {
+    id: 'rev-10',
+    name: 'Naglaa Abdo',
+    avatarUrl: '/images/reviews/rev-10.webp',
+    rating: 5,
+    date: 'a year ago',
+    service: 'Moroccan Bath & Hair Treatment',
+    comment:
+      'Honestly, the experience was great, the reception was wonderful, and the Moroccan bath was amazing. The hair treatment was also great—a fantastic experience!',
+  },
+  {
+    id: 'rev-11',
+    name: 'Karima Chaouqi',
+    avatarUrl: '/images/reviews/rev-11.webp',
+    rating: 5,
+    date: '11 months ago',
+    service: 'Moroccan Bath',
+    stylist: 'Karima',
+    comment:
+      'The salon is very nice and the Moroccan bath is amazing, especially with Karima and the reception being very helpful. I highly recommend you go.',
+  },
+  {
+    id: 'rev-12',
+    name: 'Dhabiya Al Hajeri',
+    avatarUrl: '/images/reviews/rev-12.webp',
+    rating: 5,
+    date: 'a year ago',
+    service: 'Moroccan Bath',
+    comment:
+      'The best Moroccan bath, with dedicated and conscientious service! 💫✨🤍',
   },
 ];
 
@@ -556,84 +658,215 @@ export interface PricePlanGroup {
 
 export const PRICE_PLANS: PricePlanGroup[] = [
   {
-    id: 'hair-scalp',
-    title: 'Hair & Scalp Studio',
-    subtitle: 'Cuts, color, styling & Japanese head spa',
+    id: 'haircuts-styling',
+    title: 'HAIRCUTS & STYLING',
+    subtitle: 'Cuts, wash, blow-dry & event styling',
     items: [
       {
-        name: 'Hair Cut',
-        price: 'AED 85+',
-        note: 'Precision cut, wash & finish',
+        name: 'Hair Wash',
+        price: 'AED 30',
+        note: '',
       },
       {
-        name: 'Hairstyles',
-        price: 'AED 115+',
-        note: 'Blowout, waves, braids & updos',
+        name: 'Hair Trim',
+        price: 'AED 50',
+        note: '',
       },
       {
-        name: 'Hair Treatments / Hair Coloring',
-        price: 'AED 200+',
-        note: 'Full color, highlights, keratin & repair',
+        name: 'Blow-Dry',
+        price: 'AED 75',
+        note: '',
       },
       {
-        name: 'Japanese Headspa Massage',
-        price: 'AED 250+',
-        note: 'Deep scalp detox, steam & relaxation',
+        name: 'Wash & Blow-Dry',
+        price: 'AED 100+',
+        note: '',
+      },
+      {
+        name: 'Hair Fair / Curly / Wavy',
+        price: 'AED 100',
+        note: '',
+      },
+      {
+        name: 'Haircut & Wash (Short–Med / Long)',
+        price: 'AED 140–160',
+        note: '',
+      },
+      {
+        name: 'Haircut / Hair Style',
+        price: 'AED 150',
+        note: '',
+      },
+      {
+        name: 'Wash & Hair Mask Blow-Dry',
+        price: 'AED 170–200',
+        note: '',
+      },
+      {
+        name: 'VIP Styling (Updo / Waves / Event)',
+        price: 'AED 250–400',
+        note: '',
       },
     ],
   },
   {
-    id: 'nails-lashes-skin',
-    title: 'Nails, Lashes & Skin',
-    subtitle: 'Extensions, artistry & radiant facials',
+    id: 'coloring-balayage',
+    title: 'COLORING & BALAYAGE',
+    subtitle: 'Root touch-ups, gloss & dimensional color',
     featured: true,
     items: [
       {
-        name: 'Nail Extensions',
-        price: 'AED 150+',
-        note: 'Full set gel, acrylic or BIAB',
+        name: 'Root Touch-Up (Up to 2 inches)',
+        price: 'AED 120–150',
+        note: '',
       },
       {
-        name: 'Nail Art',
-        price: 'AED 10+',
-        note: 'Per nail custom design, chrome & 3D',
+        name: 'Toner / Gloss Refresher',
+        price: 'AED 150',
+        note: '',
       },
       {
-        name: 'Eyelash Extensions',
-        price: 'AED 150+',
-        note: 'Classic, hybrid or Russian volume',
+        name: 'Full Head Single Color (Short–Medium)',
+        price: 'AED 300',
+        note: '',
       },
       {
-        name: 'Facial Treatments',
-        price: 'AED 150+',
-        note: 'Cleansing, hydrating & glow facials',
+        name: 'Full Head Single Color (Long–Thick)',
+        price: 'AED 350',
+        note: '',
+      },
+      {
+        name: 'Full Balayage / Ombré / Highlights',
+        price: 'AED 500–850',
+        note: '',
       },
     ],
   },
   {
-    id: 'spa-body-care',
-    title: 'Bath, Body & Grooming',
-    subtitle: 'Traditional Moroccan bath, massage & hair removal',
+    id: 'treatments-korean-head-spa',
+    title: 'TREATMENTS & KOREAN HEAD SPA',
+    subtitle: 'Keratin, Botox & Korean scalp therapy',
     items: [
       {
-        name: 'Threading',
-        price: 'AED 20+',
-        note: 'Brows, upper lip & full face',
+        name: 'Head-Hair Korean Spa (30 mins)',
+        price: 'AED 70',
+        note: '',
       },
       {
-        name: 'Waxing',
-        price: 'AED 35+',
-        note: 'Underarms, legs, arms & full body',
+        name: 'Head-Hair Korean Spa (1 hour)',
+        price: 'AED 130',
+        note: '',
       },
       {
-        name: 'Moroccan Bath',
-        price: 'AED 250+',
-        note: 'Black soap, steam, scrub & mask',
+        name: 'Olaplex / Deep Conditioning Add-On',
+        price: 'AED 100–150',
+        note: '',
       },
       {
-        name: 'Massage',
-        price: 'AED 190+',
-        note: 'Relaxing, aromatherapy & hot stone',
+        name: 'Hair Botox / Caviar Repair',
+        price: 'AED 400–800',
+        note: '',
+      },
+      {
+        name: 'Protein / Keratin (Short–Medium)',
+        price: 'AED 600',
+        note: '',
+      },
+      {
+        name: 'Protein / Keratin (Long–Thick)',
+        price: 'AED 600+',
+        note: '',
+      },
+    ],
+  },
+  {
+    id: 'moroccan-bath',
+    title: 'MOROCCAN BATH',
+    subtitle: 'Traditional Hammam & herbal body rituals',
+    items: [
+      {
+        name: 'Basic Moroccan Bath with Scrub',
+        price: 'AED 120',
+        note: '',
+      },
+      {
+        name: 'Basic Moroccan Bath (Scrub & Herbal)',
+        price: 'AED 150',
+        note: '',
+      },
+      {
+        name: 'Royal Moroccan Bath',
+        price: 'AED 300',
+        note: '',
+      },
+    ],
+  },
+  {
+    id: 'massage-therapy',
+    title: 'MASSAGE THERAPY',
+    subtitle: 'Relaxing, deep-tissue & hot stone sessions',
+    items: [
+      {
+        name: 'Back / Head & Shoulder (30 mins)',
+        price: 'AED 75',
+        note: '',
+      },
+      {
+        name: 'Swedish Massage (1 hr / 90 mins)',
+        price: 'AED 130–150',
+        note: '',
+      },
+      {
+        name: 'Thai Massage (1 hr / 90 mins)',
+        price: 'AED 150–180',
+        note: '',
+      },
+      {
+        name: 'Wood Massage (1 hour)',
+        price: 'AED 160',
+        note: '',
+      },
+      {
+        name: 'Swedish & Hot Stone (1 hr / 90 mins)',
+        price: 'AED 160–200',
+        note: '',
+      },
+    ],
+  },
+  {
+    id: 'threading-waxing',
+    title: 'THREADING & WAXING',
+    subtitle: 'Precision facial threading & smooth waxing',
+    items: [
+      {
+        name: 'Eyebrow / Upper Lip / Chin Threading',
+        price: 'AED 20–25',
+        note: '',
+      },
+      {
+        name: 'Eyebrow Tint (AED 25) / Bleach (AED 20)',
+        price: 'AED 20–25',
+        note: '',
+      },
+      {
+        name: 'Full Face Threading (AED 60) / Bleach (AED 50)',
+        price: 'AED 50–60',
+        note: '',
+      },
+      {
+        name: 'Underarm / Half Hands Waxing',
+        price: 'AED 30',
+        note: '',
+      },
+      {
+        name: 'Full Hands (AED 40) / Half Legs (AED 50)',
+        price: 'AED 40–50',
+        note: '',
+      },
+      {
+        name: 'Full Legs (AED 70) / Full Body (AED 250)',
+        price: 'AED 70–250',
+        note: '',
       },
     ],
   },
