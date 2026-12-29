@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
 import type { Swiper as SwiperInstance } from 'swiper';
@@ -54,7 +54,7 @@ function ServiceCard({
           rel="noopener noreferrer"
           className="shrink-0 inline-flex items-center gap-1.5 bg-dark-pink hover:bg-dark-pink-hover text-white text-sm font-bold tracking-wider uppercase px-4 py-2 rounded-tl-[14px] rounded-br-[14px] rounded-tr-sm rounded-bl-sm transition-colors"
         >
-          <MessageCircle className="w-5 h-5" />
+          <FaWhatsapp className="w-5 h-5" />
           BOOK
         </a>
       </div>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import Image from 'next/image';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
 
@@ -42,10 +42,10 @@ const FAQ_ITEMS = [
 function FaqHeader() {
   return (
     <div className="flex items-start gap-4 sm:gap-5">
-      <span
+      {/* <span
         aria-hidden="true"
         className="mt-1 h-6 w-1 shrink-0 rounded-full bg-[#C81D77]"
-      />
+      /> */}
       <div>
         <h2 className="text-3xl font-semibold uppercase tracking-tight text-neutral-800 sm:text-4xl lg:text-[42px]">
           COMMON <span className="text-[#C81D77]">QUESTIONS</span>
@@ -67,7 +67,7 @@ function WhatsAppCta({ className = '' }: { className?: string }) {
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#C81D77] px-5 py-3 text-center text-[10px] font-bold tracking-[0.1em] text-white shadow-md transition-colors hover:bg-dark-pink-hover sm:text-xs ${className}`}
     >
-      <MessageCircle className="h-4 w-4 shrink-0" />
+      <FaWhatsapp className="h-4 w-4 shrink-0" />
       STILL HAVE QUESTIONS? CHAT ON WHATSAPP
     </a>
   );
@@ -150,7 +150,7 @@ export default function FaqSection() {
   return (
     <section
       id="faqs"
-      className="relative overflow-hidden bg-[#FCE7F0]/55 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <Image
         src="/images/leaf-down.png"

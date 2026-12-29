@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import ServicesCatalogClient from '@/components/ServicesCatalogClient';
 import { getWhatsAppBookingUrl, SALON_INFO } from '@/data/salonData';
 import { ALL_SALON_SERVICES } from './servicesData';
@@ -73,7 +73,7 @@ export default function ServicesPage() {
             rel="noopener noreferrer"
             className="self-start lg:self-auto shrink-0 inline-flex items-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-xs font-bold tracking-[0.12em] uppercase px-6 py-3.5 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] transition-colors"
           >
-            <MessageCircle className="w-4 h-4 fill-current" />
+            <FaWhatsapp className="w-4 h-4" />
             Custom Package Inquiry
           </a>
         </header>

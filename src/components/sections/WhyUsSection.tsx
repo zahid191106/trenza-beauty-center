@@ -2,7 +2,8 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { Sparkles, ShieldCheck, Heart, Clock, MessageCircle } from 'lucide-react';
+import { Sparkles, ShieldCheck, Heart, Clock } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { WHY_CHOOSE_TRENZA, getWhatsAppBookingUrl } from '@/data/salonData';
 
 const ICONS = {
@@ -73,7 +74,7 @@ export default function WhyChooseTrenzaSection() {
             rel="noopener noreferrer"
             className="hidden md:inline-flex self-start md:self-auto shrink-0 items-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-[11px] font-bold tracking-wider uppercase px-6 py-3 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
+            <FaWhatsapp className="w-4 h-4" />
             BOOK ON WHATSAPP
           </a>
         </div>
@@ -146,7 +147,7 @@ export default function WhyChooseTrenzaSection() {
             rel="noopener noreferrer"
             className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm bg-dark-pink px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-dark-pink-hover"
           >
-            <MessageCircle className="h-4 w-4" />
+            <FaWhatsapp className="h-4 w-4" />
             BOOK ON WHATSAPP
           </a>
         </div>

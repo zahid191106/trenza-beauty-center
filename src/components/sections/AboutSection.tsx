@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import {
   ABOUT_TRENZA,
   SALON_INFO,
@@ -153,7 +153,7 @@ export default function AboutTrenzaSection() {
               rel="noopener noreferrer"
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-pink px-5 py-4 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
             >
-              <MessageCircle className="h-5 w-5" />
+              <FaWhatsapp className="h-5 w-5" />
               BOOK ON WHATSAPP
             </a>
           </div>
@@ -229,7 +229,7 @@ export default function AboutTrenzaSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-sm font-bold tracking-[0.12em] uppercase px-7 py-3.5 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
               >
-                <MessageCircle className="w-5 h-5" />
+                <FaWhatsapp className="w-5 h-5" />
                 BOOK ON WHATSAPP
               </a>
 

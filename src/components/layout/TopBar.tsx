@@ -1,4 +1,5 @@
 import { Clock3, Mail, Phone } from "lucide-react";
+import {FaFacebook, FaInstagram, FaTiktok} from "react-icons/fa";
 import { CONTACT_DETAILS } from "@/data/salonData";
 
 export default function TopBar() {
@@ -16,10 +17,21 @@ export default function TopBar() {
           </a>
         </div>
         <div className="flex items-center gap-5">
-          <p className="flex items-center gap-2">
+          <p className="hidden items-center gap-2 sm:flex">
             <Clock3 size={14} className="" />
             {CONTACT_DETAILS.hours}
           </p>
+          <div className="flex items-center gap-3">
+            <a href={CONTACT_DETAILS.facebookUrl} target="_blank" rel="noopener noreferrer">
+              <FaFacebook className="h-4 w-4" />
+            </a>
+            <a href={CONTACT_DETAILS.instagramUrl} target="_blank" rel="noopener noreferrer">
+              <FaInstagram className="h-4 w-4" />
+            </a>
+            <a href={CONTACT_DETAILS.tiktokUrl} target="_blank" rel="noopener noreferrer">
+              <FaTiktok className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

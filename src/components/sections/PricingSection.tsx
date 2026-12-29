@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { PRICE_PLANS, getWhatsAppBookingUrl } from '@/data/salonData';
@@ -68,7 +68,7 @@ function PricePlanCard({
             : 'bg-[#C81D77] hover:bg-dark-pink-hover text-white'
         }`}
       >
-        <MessageCircle className="w-4 h-4" />
+        <FaWhatsapp className="w-4 h-4" />
         Book on WhatsApp
       </a>
     </article>

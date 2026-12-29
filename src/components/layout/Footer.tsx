@@ -2,13 +2,17 @@
 
 import { startTransition, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FaWhatsapp } from 'react-icons/fa6';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  FaFacebook,
+  FaInstagram,
+  FaTiktok,
+  FaWhatsapp,
+} from 'react-icons/fa6';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import {
   ABOUT_TRENZA,
   CONTACT_DETAILS,
   SALON_INFO,
-  SALON_SERVICES,
   getWhatsAppBookingUrl,
 } from '@/data/salonData';
 import { ALL_SALON_SERVICES } from '@/app/services/servicesData';
@@ -21,6 +25,24 @@ const QUICK_LINKS = [
   { label: 'Happy Clients', href: '#testimonials' },
   { label: 'Blogs', href: '/blogs' },
   { label: 'Contact Us', href: '/contact' },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: 'Facebook',
+    href: CONTACT_DETAILS.facebookUrl,
+    Icon: FaFacebook,
+  },
+  {
+    label: 'Instagram',
+    href: CONTACT_DETAILS.instagramUrl,
+    Icon: FaInstagram,
+  },
+  {
+    label: 'TikTok',
+    href: CONTACT_DETAILS.tiktokUrl,
+    Icon: FaTiktok,
+  },
 ];
 
 export default function Footer() {
@@ -53,7 +75,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-dark-pink/15">
           {/* Brand Column */}
           <div className="space-y-4">
-            <a href="/" className="inline-block leading-none">
+            <Link href="/" className="inline-block leading-none">
               {/* <span className="font-logo text-2xl font-bold tracking-wide text-neutral-900 block">
                 {SALON_INFO.brandTitle}
               </span>
@@ -61,11 +83,26 @@ export default function Footer() {
                 {SALON_INFO.brandSubtitle}
               </span> */}
               <img src="images/logo.svg" alt="Trenza Beauty Center Salon Logo" className='w-full h-full' />
-            </a>
+            </Link>
 
             <p className="text-sm text-neutral-600 leading-relaxed max-w-xs">
               {ABOUT_TRENZA.lead}
             </p>
+
+            <div className="flex items-center gap-3" aria-label="Social media links">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit TRENZA on ${label}`}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-pink-color/45 bg-white text-dark-pink shadow-sm transition-colors hover:bg-dark-pink hover:text-white"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
 
             <a
               href={getWhatsAppBookingUrl({ service: 'Footer Quick Booking' })}
@@ -87,12 +124,12 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-neutral-600 hover:text-dark-pink transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -107,14 +144,12 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {ALL_SALON_SERVICES.map((service) => (
                 <li key={service.id}>
-                  <a
+                  <Link
                     href={`/services/${service.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-sm text-neutral-600 hover:text-dark-pink transition-colors"
                   >
                     {service.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

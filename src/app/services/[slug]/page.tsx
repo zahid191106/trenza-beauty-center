@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Check, Clock, Sparkles } from 'lucide-react';
@@ -48,7 +49,40 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceDetailPage({ params }: PageProps) {
+function ServiceDetailFallback() {
+  return (
+    <main
+      aria-busy="true"
+      aria-label="Loading service details"
+      className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto space-y-14">
+        <div className="h-4 w-40 animate-pulse rounded bg-light-color" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <div className="lg:col-span-7 space-y-7">
+            <div className="aspect-[16/10] animate-pulse rounded-tl-[36px] rounded-br-[36px] bg-light-color" />
+            <div className="space-y-4">
+              <div className="h-8 w-2/3 animate-pulse rounded bg-light-color" />
+              <div className="h-4 w-full animate-pulse rounded bg-light-color" />
+              <div className="h-4 w-5/6 animate-pulse rounded bg-light-color" />
+            </div>
+          </div>
+          <div className="lg:col-span-5 min-h-80 animate-pulse rounded-tl-[26px] rounded-br-[26px] bg-light-color" />
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default function ServiceDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<ServiceDetailFallback />}>
+      <ServiceDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ServiceDetailContent({ params }: PageProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 

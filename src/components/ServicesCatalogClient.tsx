@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Check, Clock, MessageCircle, Search, Sparkles } from 'lucide-react';
+import { Check, Clock, Search, Sparkles } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import {
   ALL_SALON_SERVICES,
   SALON_SERVICE_CATEGORIES,
@@ -149,7 +150,7 @@ export default function ServicesCatalogClient() {
                   rel="noopener noreferrer"
                   className="mt-4 w-full inline-flex gap-3 items-center justify-center border border-dark-pink text-white bg-dark-pink hover:bg-dark-pink-hover text-sm font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 fill-current" />
+                  <FaWhatsapp className="w-4 h-4" />
                   Book
                 </a>
                 <Link

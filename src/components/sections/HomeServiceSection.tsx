@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Check, Home, MapPin, MessageCircle, Sparkles } from 'lucide-react';
+import { Check, Home, MapPin, Sparkles } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
 
 export default function HomeServiceSection() {
@@ -145,7 +146,7 @@ export default function HomeServiceSection() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-dark-pink px-5 py-4 text-sm font-bold tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
             >
-              <MessageCircle className="h-4 w-4 fill-current" />
+              <FaWhatsapp className="h-4 w-4" />
               {selectedService === 'nails'
                 ? 'BOOK HOME NAIL SERVICE'
                 : 'BOOK HOME MASSAGE'}
@@ -214,7 +215,7 @@ export default function HomeServiceSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-sm font-bold tracking-[0.12em] uppercase px-7 py-3.5 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <FaWhatsapp className="w-4 h-4" />
                 Book Home Service
               </a>
               <span className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-sm font-medium text-neutral-600">

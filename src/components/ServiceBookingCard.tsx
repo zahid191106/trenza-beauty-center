@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Calendar, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Calendar, Clock, ShieldCheck } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
 import type { SalonServiceDetail } from '@/app/services/servicesData';
 
@@ -118,7 +119,7 @@ export default function ServiceBookingCard({
         rel="noopener noreferrer"
         className="w-full inline-flex items-center justify-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase px-6 py-4 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[4px] rounded-bl-[4px] transition-colors"
       >
-        <MessageCircle className="w-4 h-4 fill-current" />
+        <FaWhatsapp className="w-4 h-4" />
         Book {service.name} on WhatsApp
       </a>
 

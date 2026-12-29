@@ -8,8 +8,8 @@ import {
   ChevronDown,
   Clock,
   MapPin,
-  MessageCircle,
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import {
   BOOKING_SERVICES,
   BOOKING_STYLISTS,
@@ -430,7 +430,7 @@ export default function BookingSection() {
             whileTap={{ scale: 0.98 }}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-md rounded-bl-md bg-dark-pink px-4 py-3.5 text-center text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
           >
-            <MessageCircle className="h-4 w-4 fill-current" />
+            <FaWhatsapp className="h-4 w-4" />
             Open WhatsApp Booking
           </motion.button>
         </form>
@@ -562,7 +562,7 @@ export default function BookingSection() {
               type="submit"
               className="w-full inline-flex items-center justify-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-sm font-bold tracking-[0.16em] uppercase py-3.5 px-6 rounded-tl-[20px] rounded-br-[20px] rounded-tr-md rounded-bl-md transition-colors cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-current" />
+              <FaWhatsapp className="w-4 h-4" />
               Open WhatsApp Booking
             </button>
           </form>

@@ -1,6 +1,7 @@
 'use client';
 
-import { MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
 
 export default function PromoBannerSection() {
@@ -69,7 +70,7 @@ export default function PromoBannerSection() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-dark-pink hover:bg-dark-pink-hover text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase px-8 py-4 rounded-tl-[20px] rounded-br-[20px] rounded-tr-sm rounded-bl-sm transition-all shadow-md hover:shadow-lg"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <FaWhatsapp className="w-4 h-4" />
                 CLAIM OFFER NOW
                 <ArrowRight className="w-4 h-4" />
               </a>

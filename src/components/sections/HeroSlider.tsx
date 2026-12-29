@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { HERO_SLIDES, getWhatsAppBookingUrl } from '@/data/salonData';
 
 export default function HeroSlider() {
@@ -82,15 +84,15 @@ export default function HeroSlider() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#BE408E] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-lg shadow-[#BE408E]/20 transition-colors hover:bg-[#96246E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96246E] sm:px-6 sm:text-sm"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <FaWhatsapp className="h-4 w-4" />
                     Book Appointment
                   </a>
-                  <a
+                  <Link
                     href="/services"
                     className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#262124]/35 bg-[#F7DCE2]/35 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#262124] transition-colors hover:border-[#BE408E] hover:bg-[#F7DCE2]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96246E] sm:px-6 sm:text-sm"
                   >
                     Explore Services
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

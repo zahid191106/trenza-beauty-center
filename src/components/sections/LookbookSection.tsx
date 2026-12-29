@@ -9,7 +9,7 @@ import { Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { getWhatsAppBookingUrl } from '@/data/salonData';
+import { CONTACT_DETAILS, getWhatsAppBookingUrl } from '@/data/salonData';
 
 type LookbookItem = {
   id: string;
@@ -25,7 +25,7 @@ const LOOKBOOK_ITEMS: LookbookItem[] = [
     id: 'japanese-headspa',
     category: 'JAPANESE HEADSPA',
     title: 'A Ritual for Scalp Renewal',
-    image: '/images/shop-2.webp',
+    image: '/images/services/headspa.webp',
     imageAlt: 'TRENZA spa chair placeholder for Japanese Headspa photography',
   },
   {
@@ -39,7 +39,7 @@ const LOOKBOOK_ITEMS: LookbookItem[] = [
     id: 'russian-manicure',
     category: 'RUSSIAN MANICURE & NAIL ART',
     title: 'Precision in Every Detail',
-    image: '/images/s-2.png',
+    image: '/images/services/nails-1.webp',
     imageAlt: 'TRENZA nail art placeholder for Russian Manicure photography',
   },
   {
@@ -76,7 +76,7 @@ function LookbookCard({
 }) {
   return (
     <article
-      className={`group relative aspect-[4/5] cursor-pointer overflow-hidden rounded-3xl shadow-md ${className}`}
+      className={`group relative aspect-4/5 cursor-pointer overflow-hidden rounded-3xl shadow-md ${className}`}
     >
       <Image
         src={item.image}
@@ -87,7 +87,7 @@ function LookbookCard({
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-transparent"
+        className="absolute inset-0 bg-linear-to-t from-neutral-950/85 via-neutral-950/10 to-transparent"
       />
 
       <motion.button
@@ -134,7 +134,7 @@ export default function LookbookSection() {
   return (
     <section
       id="lookbook"
-      className="relative overflow-hidden bg-[#FCE7F0]/55 px-4 py-16 pb-20 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative overflow-hidden px-4 py-16 pb-20 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <Image
         src="/images/leaf-down.png"
@@ -172,13 +172,13 @@ export default function LookbookSection() {
           </div>
 
           <a
-            href="https://www.instagram.com/trenzabeauty/"
+            href={CONTACT_DETAILS.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#C81D77]/45 bg-white/70 px-5 py-2.5 text-[10px] font-bold tracking-[0.12em] text-[#C81D77] transition-colors hover:bg-white sm:text-xs"
           >
             <FaInstagram className="h-4 w-4" />
-            FOLLOW @TRENZABEAUTY
+            FOLLOW @TRENZA.OFFICIALS
           </a>
         </div>
 

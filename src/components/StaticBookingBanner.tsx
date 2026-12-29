@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { CalendarCheck, Sparkles, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { CONTACT_DETAILS, getWhatsAppBookingUrl } from '@/data/salonData';
+import { getWhatsAppBookingUrl } from '@/data/salonData';
 
 export default function StaticBookingBanner() {
   const [dismissed, setDismissed] = useState(false);

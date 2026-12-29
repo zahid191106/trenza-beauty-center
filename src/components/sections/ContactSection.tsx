@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Check, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa6';
+import {
+  FaFacebook,
+  FaInstagram,
+  FaTiktok,
+  FaWhatsapp,
+} from 'react-icons/fa6';
 import {
   CONTACT_DETAILS,
   getWhatsAppBookingUrl,
@@ -16,7 +21,7 @@ const SALON_ADDRESS = SALON_INFO.address;
 const MAP_EMBED_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d560.7655446281547!2d54.371806636665774!3d24.469634705863864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5e671cadcfcc8d%3A0x6fa70d84147aa463!2sTrenza%20Beauty%20Center%20Salon%20and%20Henna%20Lounge!5e1!3m2!1sen!2s!4v1797946135492!5m2!1sen!2s';
 
-const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SALON_ADDRESS)}`;
+const MAPS_DIRECTIONS_URL = `https://maps.app.goo.gl/DGYNNcRqmsj8sSeX9?g_st=iw`;
 
 const contactListVariants: Variants = {
   hidden: {},
@@ -86,6 +91,24 @@ export default function ContactSection() {
       value: CONTACT_DETAILS.hours,
       href: undefined,
       Icon: Clock,
+    },
+  ];
+
+  const socialLinks = [
+    {
+      label: 'Facebook',
+      href: CONTACT_DETAILS.facebookUrl,
+      Icon: FaFacebook,
+    },
+    {
+      label: 'Instagram',
+      href: CONTACT_DETAILS.instagramUrl,
+      Icon: FaInstagram,
+    },
+    {
+      label: 'TikTok',
+      href: CONTACT_DETAILS.tiktokUrl,
+      Icon: FaTiktok,
     },
   ];
 
@@ -223,6 +246,22 @@ export default function ContactSection() {
               )}
             </motion.ul>
 
+            <div className="flex items-center gap-3" aria-label="Social media links">
+              {socialLinks.map(({ label, href, Icon }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit TRENZA on ${label}`}
+                  whileTap={{ scale: 0.92 }}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-pink-color/45 bg-white text-dark-pink shadow-sm transition-colors hover:bg-dark-pink hover:text-white"
+                >
+                  <Icon className="h-4 w-4" />
+                </motion.a>
+              ))}
+            </div>
+
             <div className="flex flex-col gap-3">
               <motion.a
                 href={whatsappUrl}
@@ -312,6 +351,21 @@ export default function ContactSection() {
                 ))}
               </ul>
 
+              <div className="flex items-center gap-3" aria-label="Social media links">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit TRENZA on ${label}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-pink-color/45 bg-white text-dark-pink shadow-sm transition-colors hover:bg-dark-pink hover:text-white"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <a
                   href={whatsappUrl}
@@ -322,14 +376,14 @@ export default function ContactSection() {
                   <FaWhatsapp className="w-4 h-4" />
                   Chat on WhatsApp
                 </a>
-                {/* <a
+                <a
                   href={MAPS_DIRECTIONS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center bg-white hover:bg-light-color text-dark-pink border border-pink-color/70 text-xs font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-tl-[16px] rounded-br-[16px] rounded-tr-[4px] rounded-bl-[4px] transition-colors"
                 >
                   Open in Maps
-                </a> */}
+                </a>
               </div>
             </div>
 

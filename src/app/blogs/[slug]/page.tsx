@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Clock3, MessageCircle } from 'lucide-react';
+import { ArrowLeft, Clock3 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { getWhatsAppBookingUrl, SALON_INFO } from '@/data/salonData';
 
 export const metadata: Metadata = {
@@ -69,7 +70,7 @@ export default function AboutUsPage() {
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-[4px] rounded-bl-[4px] bg-dark-pink px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover sm:w-auto"
             >
-              <MessageCircle className="h-4 w-4 fill-current" />
+              <FaWhatsapp className="h-4 w-4" />
               Contact Us
             </a>
           </div>
