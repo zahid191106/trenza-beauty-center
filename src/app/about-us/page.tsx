@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import AboutUsContent from '@/components/pages/AboutUsContent';
 
 export const metadata: Metadata = {
-  title: 'About Us | TRENZA Beauty center Abu Dhabi',
+  title: 'About Us | TRENZA Beauty Center Abu Dhabi',
   description:
-    'Learn about TRENZA Beauty center in Al Nahyan Zone 1, Taghreed Tower, beside Al Wahda Mall, Abu Dhabi. Explore our hair, nail, lash, facial, Moroccan bath, and Japanese headspa services.',
+    'Discover TRENZA Beauty Center Salon and Henna Lounge, a ladies-only salon on Airport Road in Al Nahyan, Zone 1, beside Al Wahda Mall in Abu Dhabi.',
+  alternates: {
+    canonical: '/about-us',
+  },
 };
 
 export default function AboutUsPage() {

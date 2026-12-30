@@ -345,12 +345,12 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'beauty-is-natural',
     title: 'BEAUTY IS NATURAL',
     excerpt:
-      'TRENZA Beauty center provides a variety of beauty services that will help you feel and appear your best. Our services range from hair care products and styling to makeup.',
+      'Discover how Abu Dhabi’s climate affects your hair and skin, plus gentle salon rituals and everyday habits that support natural radiance.',
     authorName: 'Love Joy',
     authorAvatar: '/images/team/love-joy.webp',
     image: '/images/shop-1.webp',
     imageAlt: 'Natural facial beauty treatment at TRENZA Beauty center',
-    href: '#blog-beauty-is-natural',
+    href: '/blog/beauty-is-natural',
   },
   {
     id: 'skin-care-routine',

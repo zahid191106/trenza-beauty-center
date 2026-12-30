@@ -1,369 +1,359 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Check,
-  Clock,
-  Heart,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { Heart, Home, Scissors, ShieldCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
-import {
-  ABOUT_TRENZA,
-  CONTACT_DETAILS,
-  getWhatsAppBookingUrl,
-  SALON_SERVICES,
-} from '@/data/salonData';
-
-function Reveal({
-  children,
-  className = '',
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(element);
-        }
-      },
-      { threshold: 0.14 }
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-0'
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
+import TeamSection from '@/components/sections/TeamSection';
+import { getWhatsAppBookingUrl } from '@/data/salonData';
 
 const VALUES = [
   {
-    Icon: Sparkles,
-    title: 'Personalized beauty',
-    text: 'Every appointment begins with your goals, your style, and your comfort.',
-  },
-  {
+    number: '01.',
+    title: 'HOSPITAL-GRADE HYGIENE',
+    description:
+      'Single-use kits, medical-grade sterilization, and fresh linens for every client.',
     Icon: ShieldCheck,
-    title: 'Clean, considered care',
-    text: 'A calm setting with careful preparation, professional products, and hygienic practice.',
   },
   {
+    number: '02.',
+    title: 'MASTER SPECIALISTS',
+    description:
+      'Dedicated experts in Moroccan bath, balayage, Korean scalp care, nails, and henna artistry.',
+    Icon: Scissors,
+  },
+  {
+    number: '03.',
+    title: 'LADIES-ONLY PRIVACY',
+    description:
+      'Private treatment rooms and a tranquil pink-and-gold lounge designed exclusively for women.',
     Icon: Heart,
-    title: 'Warm, attentive service',
-    text: 'Clear guidance and thoughtful care from consultation to your finishing touch.',
+  },
+  {
+    number: '04.',
+    title: 'SALON & HOME FLEXIBILITY',
+    description:
+      'Visit our Taghreed Tower studio beside Al Wahda Mall or book nail and massage care at home.',
+    Icon: Home,
   },
 ];
 
-const SERVICES = [
-  'Hair treatments & coloring',
-  'Japanese headspa',
-  'Nails & nail art',
-  'EYEBROWS (MICRO-SHADING)',
-  'Facials & skincare',
-  'Moroccan bath & massage',
+const HIGHLIGHTS = [
+  {
+    value: '4.4 ★',
+    label: 'Verified Google Rating',
+    detail: '74+ reviews',
+  },
+  {
+    value: '12+',
+    label: 'Signature Rituals',
+    detail: 'Hair, nail & spa',
+  },
+  {
+    value: '100%',
+    label: 'Ladies-Only',
+    detail: 'Private suites',
+  },
+  {
+    value: 'Tabby & Tamara',
+    label: 'Flexible payments',
+    detail: '4 interest-free payments',
+  },
 ];
+
+function SalonShowcase() {
+  const imageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: imageRef,
+    offset: ['start end', 'end start'],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
+
+  return (
+    <motion.div
+      ref={imageRef}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7, ease: 'easeOut' }}
+      className="relative overflow-hidden rounded-tl-4xl rounded-br-4xl pink-shadow"
+    >
+      <div className="relative aspect-4/3 overflow-hidden sm:aspect-5/4">
+        <motion.div style={{ y: imageY }} className="absolute inset-[-5%]">
+          <Image
+            src="/images/shop-1.webp"
+            alt="A welcoming interior at TRENZA Beauty Center"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-linear-to-t from-neutral-950/45 via-transparent to-transparent" />
+      </div>
+      <div className="absolute bottom-4 left-4 rounded-2xl border border-white/60 bg-white/80 px-4 py-3 shadow-lg backdrop-blur-xl sm:bottom-6 sm:left-6">
+        <p className="text-xs font-bold uppercase tracking-[0.13em] text-dark-pink">
+          Ladies-Only Sanctuary
+        </p>
+      </div>
+      <div className="absolute right-4 top-4 rounded-2xl border border-white/60 bg-white/80 px-4 py-3 shadow-lg backdrop-blur-xl sm:right-6 sm:top-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-neutral-800">
+          Tabby & Tamara Accepted
+        </p>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function AboutUsContent() {
   const bookingUrl = getWhatsAppBookingUrl({
-    service: 'Appointment from About Us Page',
+    service: 'Appointment at TRENZA Beauty Center',
   });
 
   return (
-    <main className="overflow-x-clip">
-      <section className="relative px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-105 bg-linear-to-b from-light-color/80 to-transparent" />
+    <main className="relative isolate overflow-x-clip">
+      <Image
+        src="/images/leaf-up.svg"
+        alt=""
+        aria-hidden="true"
+        width={270}
+        height={270}
+        className="pointer-events-none absolute -left-28 top-24 -z-10 opacity-[0.08]"
+      />
+      <Image
+        src="/images/leaf-up.svg"
+        alt=""
+        aria-hidden="true"
+        width={320}
+        height={320}
+        className="pointer-events-none absolute -right-36 top-184 -z-10 rotate-180 opacity-[0.07]"
+      />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
-          <Reveal className="order-2 lg:order-1">
-            <p className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-dark-pink">
-              <span className="h-px w-9 bg-dark-pink" />
-              About Trenza
-            </p>
-            <h1 className="max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-900 sm:text-5xl lg:text-[64px]">
-              Beauty that feels
-              <span className="block font-logo text-dark-pink">personal.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-neutral-600">
-              A serene beauty destination in Abu Dhabi for polished hair,
-              expressive nails, effortless lashes, restorative facials, and
-              wellness rituals designed around you.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-dark-pink px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-white shadow-[0_12px_30px_rgba(201,65,140,0.22)] transition-all hover:-translate-y-0.5 hover:bg-dark-pink-hover"
-              >
-                <FaWhatsapp className="h-4 w-4" />
-                Book on WhatsApp
-              </a>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-pink-color/70  px-6 py-3.5 text-sm font-bold uppercase tracking-[0.12em] text-dark-pink transition-all hover:-translate-y-0.5 hover:border-dark-pink"
-              >
-                Explore services
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-pink-color/35 pt-5 text-sm font-semibold text-neutral-600">
-              <span className="flex items-center gap-2">
-                <Star className="h-4 w-4 fill-dark-pink text-dark-pink" />
-                4.4 Google rating
-              </span>
-              <span className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-dark-pink" />
-                {CONTACT_DETAILS.hours}
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={120} className="order-1 lg:order-2">
-            <div className="relative mx-auto max-w-145">
-              <div className="relative aspect-4/5 overflow-hidden rounded-t-[120px] rounded-b-[28px] border-10 border-light-color bg-light-color shadow-[0_24px_60px_rgba(111,51,82,0.16)] sm:rounded-t-[170px]">
-                <Image
-                  src={ABOUT_TRENZA.image}
-                  alt={ABOUT_TRENZA.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 44vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-neutral-950/35 via-transparent to-transparent" />
-              </div>
-
-              <div className="absolute -bottom-6 left-0 max-w-57.5 rounded-2xl border border-white/70 /95 p-4 shadow-xl backdrop-blur-md sm:-left-7 sm:p-5">
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-dark-pink">
-                  Find us
-                </p>
-                <p className="mt-1.5 text-sm font-bold leading-snug text-neutral-900">
-                  Taghreed Tower
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-600">
-                  Beside Al Wahda Mall
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-6">
-            <div className="grid grid-cols-[1fr_0.72fr] items-end gap-3 sm:gap-5">
-              <div className="relative aspect-4/5 overflow-hidden rounded-tl-[60px] rounded-br-[40px]">
-                <Image
-                  src="/images/shop-1.webp"
-                  alt="TRENZA beauty salon interior"
-                  fill
-                  sizes="(max-width: 1024px) 58vw, 30vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="relative aspect-3/4 overflow-hidden rounded-tr-[40px] rounded-bl-[50px] border-6 border-light-color/70">
-                <Image
-                  src="/images/shop-2.webp"
-                  alt="TRENZA salon experience"
-                  fill
-                  sizes="(max-width: 1024px) 38vw, 22vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100} className="lg:col-span-6">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-dark-pink">
-              Our approach
-            </p>
-            <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-4xl">
-              More than a salon visit.
-              <span className="block text-dark-pink">A moment for yourself.</span>
-            </h2>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-neutral-600 sm:text-base">
-              We created TRENZA as a welcoming place to slow down, refresh, and
-              leave feeling confident. From a precise cut or fresh color to a
-              complete spa ritual, our team listens first and recommends only
-              what suits you.
-            </p>
-
-            <div className="mt-7 grid gap-5 sm:gap-3 sm:grid-cols-3">
-              {[
-                { value: `${SALON_SERVICES.length}`, label: 'Service options' },
-                { value: 'Daily', label: 'Open 7 days' },
-                { value: 'WhatsApp', label: 'Easy booking' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="border-l-2 border-pink-color/70 pl-4"
-                >
-                  <p className="text-lg font-bold text-neutral-900 sm:text-xl">
-                    {item.value}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-light-color/35 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      {/* Header section */}
+      <section className="px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <Reveal className="flex flex-col justify-between gap-5">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-9 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-500"
+          >
+            <Link href="/" className="transition-colors hover:text-dark-pink">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-dark-pink">
+              About Us
+            </span>
+          </nav>
+
+          <div className="flex items-start gap-4 sm:gap-6">
+            <span
+              aria-hidden="true"
+              className="mt-1 h-20 w-1 shrink-0 rounded-full bg-dark-pink sm:h-24"
+            />
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.22em] text-dark-pink">
-                The Trenza experience
+              <p className="text-sm font-bold uppercase tracking-widest text-neutral-500 sm:text-base">
+                Our place, our philosophy
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-                Care in every detail
+              <h1 className="mt-3 text-4xl font-semibold uppercase leading-[1.05] tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl">
+                The <span className="text-dark-pink">TRENZA Story</span>
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg sm:leading-8">
+                A calm, ladies-only beauty and wellness sanctuary in the heart
+                of Abu Dhabi.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:mt-14 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <SalonShowcase />
+            </div>
+
+            <motion.article
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: 'easeOut' }}
+              className="rounded-tl-4xl rounded-br-4xl border border-dark-pink/15 p-6 shadow-pink-shadow backdrop-blur-xl md:p-8 lg:col-span-6"
+            >
+              <p className="text-sm font-bold uppercase tracking-widest text-dark-pink">
+                Beauty with intention
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-neutral-900 sm:text-3xl">
+                One sanctuary.
+                <span className="block text-dark-pink">
+                  Many ways to feel renewed.
+                </span>
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
+                TRENZA brings together beauty traditions and modern expertise
+                in a welcoming, ladies-only space. Our holistic approach
+                blends restorative Korean head spa therapies and Moroccan
+                hammam traditions with precision hair coloring, thoughtful
+                nail artistry, and henna.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-neutral-600 sm:text-base">
+                Whether you visit our studio in Taghreed Tower or arrange
+                selected beauty and wellness services at home in Abu Dhabi,
+                every experience is shaped around your comfort, your time, and
+                the care you deserve.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {['Hair & color', 'Korean head spa', 'Moroccan hammam', 'Nail artistry', 'Henna'].map(
+                  (service) => (
+                    <span
+                      key={service}
+                      className="rounded-full border border-dark-pink bg-dark-pink px-3 py-1.5 text-xs font-semibold text-white"
+                    >
+                      {service}
+                    </span>
+                  )
+                )}
+              </div>
+              <div className="w-full mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={getWhatsAppBookingUrl({ service: 'Salon Consultation' })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-xs font-bold tracking-[0.12em] uppercase px-7 py-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
+                >
+                  <FaWhatsapp className="w-4 h-4" />
+                  BOOK ON WHATSAPP
+                </a>
+  
+                <a
+                  href="/services"
+                  className="inline-flex items-center justify-center border border-pink-color/60 hover:border-dark-pink text-neutral-800 hover:text-dark-pink text-xs font-bold tracking-[0.12em] uppercase px-6 py-2 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
+                >
+                  EXPLORE SERVICES
+                </a>
+              </div>
+            </motion.article>
+          </div>
+        </div>
+      </section>
+
+      {/*  What Defines Us */}
+      <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex items-center gap-4">
+            <span aria-hidden="true" className="h-12 w-1 rounded-full bg-dark-pink" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-dark-pink">
+                Our promise to you
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold uppercase tracking-tight text-neutral-900 sm:text-3xl">
+                What <span className="text-dark-pink">Defines Us</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-7 text-neutral-600">
-              Beautiful results come from the right combination of skill,
-              conversation, comfort, and craft.
-            </p>
-          </Reveal>
-
-          <div className="mt-9 grid gap-px overflow-hidden rounded-[28px] border border-pink-color/40 bg-pink-color/30 md:grid-cols-3">
-            {VALUES.map(({ Icon, title, text }, index) => (
-              <Reveal key={title} delay={index * 90}>
-                <article className="h-full  p-7 sm:p-8">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-dark-pink text-white">
-                    <Icon className="h-5 w-5" />
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {VALUES.map(({ number, title, description, Icon }, index) => (
+              <motion.article
+                key={number}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.55,
+                  delay: index * 0.1,
+                  ease: 'easeOut',
+                }}
+                className="group rounded-tl-4xl rounded-br-4xl border border-dark-pink/15 p-6 pink-shadow backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/95 hover:shadow-[0_18px_40px_rgba(124,48,88,0.12)]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-base font-bold tracking-[0.12em] text-dark-pink">
+                    {number}
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-neutral-900">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-neutral-600">
-                    {text}
-                  </p>
-                </article>
-              </Reveal>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-dark-pink/10 text-dark-pink transition-colors group-hover:bg-dark-pink group-hover:text-white">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </div>
+                <h3 className="mt-6 text-sm font-bold leading-6 tracking-[0.07em] text-neutral-900">
+                  {title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-neutral-600">
+                  {description}
+                </p>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <Reveal className="mx-auto max-w-7xl">
-          <div className="grid overflow-hidden rounded-tl-[48px] rounded-br-[48px] border border-pink-color/45  shadow-[0_18px_50px_rgba(111,51,82,0.10)] lg:grid-cols-[0.72fr_1.28fr]">
-            <div className="relative hidden min-h-95 lg:block">
-              <Image
-                src="/images/shop-3.webp"
-                alt="Beauty services at TRENZA"
-                fill
-                sizes="32vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-r from-transparent to-dark-pink/10" />
-            </div>
-
-            <div className="p-7 sm:p-10 lg:p-12">
-              <p className="text-sm font-bold uppercase tracking-[0.22em] text-dark-pink">
-                Explore our menu
+      {/* Highlights */}
+      <section className="px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 rounded-tl-4xl rounded-br-4xl border border-dark-pink/15  p-5 pink-shadow backdrop-blur-md sm:grid-cols-2 sm:p-7 lg:grid-cols-4 lg:gap-3">
+          {HIGHLIGHTS.map((highlight, index) => (
+            <motion.div
+              key={highlight.label}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.45, delay: index * 0.1 }}
+              className="text-center"
+            >
+              <p className="text-xl font-bold tracking-tight text-dark-pink sm:text-2xl">
+                {highlight.value}
               </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-                Beauty and wellness,
-                <span className="block text-dark-pink">all under one roof.</span>
-              </h2>
-
-              <div className="mt-7 grid gap-1 sm:grid-cols-2">
-                {SERVICES.map((service) => (
-                  <div
-                    key={service}
-                    className="flex items-center gap-3 rounded-xl bg-light-color/35 px-4 py-3 text-sm font-semibold text-neutral-700"
-                  >
-                    <Check className="h-4 w-4 shrink-0 text-dark-pink" />
-                    {service}
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-full bg-dark-pink px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-dark-pink-hover"
-                >
-                  View all services
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <span className="flex items-center gap-2 text-xs font-semibold text-neutral-600">
-                  <MapPin className="h-4 w-4 text-dark-pink" />
-                  Airport Road, Abu Dhabi
-                </span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+              <p className="mt-2 text-xs font-bold uppercase tracking-widest text-neutral-800">
+                {highlight.label}
+              </p>
+              <p className="mt-1 text-xs text-neutral-500">{highlight.detail}</p>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
-      <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-        <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-tl-[52px] rounded-br-[52px] bg-dark-pink px-6 py-12 text-center text-white sm:px-10 sm:py-14">
-          <div
-            aria-hidden="true"
-            className="absolute -left-16 -top-20 h-64 w-64 rounded-full border border-white/15"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-28 -right-16 h-72 w-72 rounded-full border border-white/15"
-          />
+      {/* Team */}
+      <TeamSection />
 
+      <section className="px-4 pb-16 pt-6 sm:px-6 sm:pb-20 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-tl-4xl rounded-br-4xl border border-dark-pink/15 bg-white/90 p-6 shadow-md backdrop-blur-xl sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-8"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full border border-dark-pink/10"
+          />
           <div className="relative">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-white/75">
-              Your next appointment
+            <p className="text-xs font-bold uppercase tracking-widest text-dark-pink">
+              Visit our Abu Dhabi studio
             </p>
-            <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Make time to feel beautifully yourself.
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">
+              Your moment of care awaits.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/85">
-              Choose your service or ask our team for guidance. We will help you
-              find a comfortable time at TRENZA.
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-neutral-600">
+              Airport Road, Al Nahyan, Zone 1, Taghreed Tower, beside Al Wahda
+              Mall, Abu Dhabi
             </p>
+            <p className="mt-2 text-sm font-semibold text-neutral-800">
+              Daily: 10:00 AM – 10:00 PM
+            </p>
+          </div>
+          <div className="relative mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
             <a
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-green-700 hover:bg-green-800  px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-white transition-all hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-dark-pink px-6 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#a91864]"
             >
-              <FaWhatsapp className="h-5 w-5" />
-              Chat on WhatsApp
+              Book on WhatsApp
             </a>
+            <Link
+              href="/services"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-dark-pink/50 bg-white/70 px-6 py-3 text-xs font-bold uppercase tracking-widest text-dark-pink transition-colors hover:border-dark-pink hover:bg-[#fff6fa]"
+            >
+              Explore services
+            </Link>
           </div>
-        </Reveal>
+        </motion.div>
       </section>
     </main>
   );

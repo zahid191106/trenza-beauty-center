@@ -234,7 +234,7 @@ export default function AboutTrenzaSection() {
               </a>
 
               <a
-                href="#services"
+                href="/services"
                 className="inline-flex items-center justify-center border border-pink-color/60 hover:border-dark-pink text-neutral-800 hover:text-dark-pink text-sm font-bold tracking-[0.12em] uppercase px-6 py-3.5 rounded-tl-[18px] rounded-br-[18px] rounded-tr-sm rounded-bl-sm transition-colors"
               >
                 EXPLORE SERVICES
