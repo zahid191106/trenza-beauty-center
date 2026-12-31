@@ -302,7 +302,7 @@ export default function BlogDetailsReader({
                 {tocItems.length > 0 && (
                   <nav
                     aria-label="In this guide"
-                    className="max-h-[calc(100vh-12rem)] overflow-y-auto rounded-3xl border border-[#C81D77]/15 bg-white/85 p-6 shadow-md backdrop-blur-md"
+                    className="max-h-[calc(100vh-12rem)] overflow-y-auto rounded-3xl border border-[#C81D77]/15 bg-white/85 p-6 pink-shadow backdrop-blur-md"
                   >
                     <p className="mb-4 text-xl font-bold uppercase text-neutral-900">
                       In This Guide
@@ -481,7 +481,7 @@ export default function BlogDetailsReader({
 
 function BookingCard({ bookingUrl }: { bookingUrl: string }) {
   return (
-    <div className="rounded-3xl border border-[#C81D77]/15 bg-[#F8E7EF]/85 p-5 shadow-sm backdrop-blur-md">
+    <div className="rounded-tl-4xl rounded-br-4xl border border-[#C81D77]/15 bg-[#F8E7EF]/85 p-5 pink-shadow backdrop-blur-md">
       <p className="text-lg font-bold text-neutral-900">
         Book This Ritual in Abu Dhabi
       </p>

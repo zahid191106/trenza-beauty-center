@@ -8,6 +8,7 @@ import { Heart, Home, Scissors, ShieldCheck } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import TeamSection from '@/components/sections/TeamSection';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
+import SocialConnectSection from '@/components/sections/SocialConnectSection';
 
 const VALUES = [
   {
@@ -309,6 +310,7 @@ export default function AboutUsContent() {
 
       {/* Team */}
       <TeamSection />
+      <SocialConnectSection />
 
       <section className="px-4 pb-16 pt-6 sm:px-6 sm:pb-20 lg:px-8">
         <motion.div

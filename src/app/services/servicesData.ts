@@ -33,7 +33,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Hair & Scalp',
     price: 'AED 200+',
     duration: '90–150 mins',
-    image: '/images/service-hair-color.jpg',
+    image: '/images/services/hairs-treatments.webp',
     summary:
       'Explore hair treatments and coloring options selected around your hair, preferred shade, and desired finish.',
     details:
@@ -55,7 +55,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Hair & Scalp',
     price: 'AED 85+',
     duration: '45 mins',
-    image: '/images/service-haircut.jpg',
+    image: '/images/services/hairs-cut.webp',
     summary:
       'Choose a haircut shaped around your preferred length, style, and everyday routine.',
     details:
@@ -76,7 +76,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Hair & Scalp',
     price: 'AED 115+',
     duration: '45–75 mins',
-    image: '/images/service-hairstyles.jpg',
+    image: '/images/services/hairs-styling.webp',
     summary:
       'Find a hairstyle for your preferred finish, from a smooth blowout to waves, braids, or an updo.',
     details:
@@ -98,7 +98,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Hair & Scalp',
     price: 'AED 250+',
     duration: '60–75 mins',
-    image: '/images/service-headspa.jpg',
+    image: '/images/services/headspa.webp',
     summary:
       'Take time for a Japanese-inspired headspa massage focused on scalp care and relaxation.',
     details:
@@ -120,7 +120,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Nails & Lashes',
     price: 'AED 150+',
     duration: '75–105 mins',
-    image: '/images/service-nails.jpg',
+    image: '/images/services/nail-extensions.webp',
     summary:
       'Choose nail extension options, length, and shape to match the look you want.',
     details:
@@ -141,7 +141,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Nails & Lashes',
     price: 'AED 10+',
     duration: '15–45 mins',
-    image: '/images/service-nail-art.jpg',
+    image: '/images/services/nails-art.webp',
     summary:
       'Personalize your manicure with nail art, from clean details to expressive designs.',
     details:
@@ -163,7 +163,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Nails & Lashes',
     price: 'AED 150+',
     duration: '75–120 mins',
-    image: '/images/service-lashes.jpg',
+    image: '/images/services/eyelash-extensions.webp',
     summary:
       'Choose an eyelash extension look and discuss the available style options before your appointment.',
     details:
@@ -184,7 +184,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Skin & Body',
     price: 'AED 150+',
     duration: '60 mins',
-    image: '/images/service-facial.jpg',
+    image: '/images/services/facial.webp',
     summary:
       'Explore facial treatment options and discuss your skin goals with the salon before booking.',
     details:
@@ -206,7 +206,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Skin & Body',
     price: 'AED 35+',
     duration: '20–60 mins',
-    image: '/images/service-waxing.jpg',
+    image: '/images/services/waxing.webp',
     summary:
       'Ask about waxing for your preferred treatment area and confirm appointment details with the salon.',
     details:
@@ -227,7 +227,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Skin & Body',
     price: 'AED 20+',
     duration: '15–30 mins',
-    image: '/images/service-threading.jpg',
+    image: '/images/services/threading.webp',
     summary:
       'Book threading for brows or other facial areas and discuss the shape you prefer.',
     details:
@@ -248,7 +248,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Skin & Body',
     price: 'AED 250+',
     duration: '60–75 mins',
-    image: '/images/service-moroccan-bath.jpg',
+    image: '/images/services/moroccanbath.webp',
     summary:
       'Experience a traditional Moroccan bath and ask the team about the available session options.',
     details:
@@ -270,7 +270,7 @@ export const ALL_SALON_SERVICES: SalonServiceDetail[] = [
     category: 'Skin & Body',
     price: 'AED 190+',
     duration: '60–90 mins',
-    image: '/images/service-massage.jpg',
+    image: '/images/services/massage.webp',
     summary:
       'Choose a massage appointment and discuss your preferences with the salon when booking.',
     details:

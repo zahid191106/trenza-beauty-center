@@ -82,22 +82,22 @@ export default function BlogListing({
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_8%_14%,rgba(255,255,255,0.82),transparent_30%),radial-gradient(circle_at_92%_40%,rgba(200,29,119,0.1),transparent_32%)] px-4 pb-20 pt-7 sm:px-6 sm:pt-10 lg:px-8">
-        <Image
-          src="/images/leaf-up.png"
-          alt=""
-          aria-hidden="true"
-          width={192}
-          height={192}
-          className="pointer-events-none absolute -left-14 top-64 -z-10 hidden w-40 opacity-15 sm:block lg:w-52"
-        />
+      <main className="relative isolate overflow-hidden px-4 pb-20 pt-7 sm:px-6 sm:pt-10 lg:px-8">
         <Image
           src="/images/leaf-down.png"
           alt=""
           aria-hidden="true"
+          width={192}
+          height={192}
+          className="pointer-events-none absolute left-0 top-10 -z-10 hidden w-40 opacity-30 sm:block lg:w-52"
+        />
+        <Image
+          src="/images/leaf-up.png"
+          alt=""
+          aria-hidden="true"
           width={176}
           height={176}
-          className="pointer-events-none absolute -right-12 top-[44rem] -z-10 hidden w-40 opacity-15 sm:block lg:w-48"
+          className="pointer-events-none absolute right-0 top-180 -z-10 hidden w-40 opacity-40 sm:block lg:w-48"
         />
 
         <div className="mx-auto max-w-7xl">
@@ -197,7 +197,7 @@ export default function BlogListing({
               transition={{ duration: 0.5, ease: 'easeOut' }}
               className="mb-12 grid grid-cols-1 overflow-hidden rounded-3xl border border-[#C81D77]/15 bg-white pink-shadow backdrop-blur-xl lg:grid-cols-12"
             >
-              <div className="group relative aspect-[16/10] overflow-hidden bg-[#F7DCE2] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+              <div className="group relative aspect-16/10 overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-105">
                 <div className="absolute inset-2 overflow-hidden rounded-2xl">
                   <Image
                     src={featured.image}
@@ -307,7 +307,7 @@ export default function BlogListing({
             )}
           </section>
 
-          <aside className="mt-12 flex flex-col gap-5 rounded-3xl border border-[#C81D77]/15 bg-[#F8E7EF]/85 p-6 shadow-md backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <aside className="mt-12 flex flex-col gap-5 rounded-tl-4xl rounded-br-4xl border border-[#C81D77]/15 bg-[#F8E7EF]/85 p-6 pink-shadow backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="text-xl font-normal text-neutral-900 sm:text-2xl">
                 Book your transformation in Abu Dhabi
