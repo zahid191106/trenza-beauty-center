@@ -14,8 +14,6 @@ export interface BlogListingPost {
   category: string;
   image: string;
   imageAlt: string;
-  authorName: string;
-  authorAvatar: string;
   publishedAt: string;
   readTime: number;
 }
@@ -232,19 +230,13 @@ export default function BlogListing({
                 </div>
 
                 <div className="mt-7">
-                  <div className="mb-6 flex items-center gap-3">
-                    <AuthorAvatar
-                      name={featured.authorName}
-                      image={featured.authorAvatar}
-                    />
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-bold uppercase tracking-[0.12em] text-neutral-800">
-                        {featured.authorName}
-                      </p>
-                      <p className="mt-1 text-xs text-neutral-500">
-                        {featured.publishedAt}
-                      </p>
-                    </div>
+                  <div className="mb-6 text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">
+                    <time dateTime={featured.publishedAt}>
+                      {new Intl.DateTimeFormat('en', {
+                        dateStyle: 'medium',
+                        timeZone: 'UTC',
+                      }).format(new Date(featured.publishedAt))}
+                    </time>
                   </div>
                   <Link
                     href={`/blog/${featured.slug}`}
@@ -284,8 +276,6 @@ export default function BlogListing({
                     excerpt={post.excerpt}
                     image={post.image}
                     imageAlt={post.imageAlt}
-                    authorName={post.authorName}
-                    authorAvatar={post.authorAvatar}
                     category={post.category}
                     href={`/blog/${post.slug}`}
                     publishedAt={post.publishedAt}
@@ -329,29 +319,5 @@ export default function BlogListing({
         </div>
       </main>
     </MotionConfig>
-  );
-}
-
-function AuthorAvatar({ name, image }: { name: string; image: string }) {
-  const initials = name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('');
-
-  return (
-    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C81D77]/20 bg-[#C81D77]/10 text-xs font-bold uppercase text-[#C81D77]">
-      {image ? (
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="44px"
-          className="object-cover object-top"
-        />
-      ) : (
-        initials
-      )}
-    </span>
   );
 }

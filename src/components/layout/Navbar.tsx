@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about-us' },
   { label: 'Services', href: '/services' },
-  { label: 'Stylists', href: '/stylists' },
+  { label: 'Stylists', href: '/team' },
   { label: 'Visit Us', href: '/contact' },
   { label: 'Blogs', href: '/blog' },
 ];

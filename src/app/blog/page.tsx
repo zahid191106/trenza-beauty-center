@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import BlogListing from '@/components/blog/BlogListing';
-import { getBlogWordCount, getAllBlogs } from '@/data/blogs';
+import { getAllBlogs, getBlogReadTime } from '@/data/blogs';
 import { getWhatsAppBookingUrl, SALON_INFO } from '@/data/salonData';
 
 export const metadata: Metadata = {
@@ -23,25 +23,13 @@ export default function BlogPage() {
     category: post.category,
     image: post.image,
     imageAlt: post.imageAlt,
-    authorName: post.authorName,
-    authorAvatar: post.authorAvatar,
-    publishedAt: new Intl.DateTimeFormat('en', {
-      dateStyle: 'medium',
-      timeZone: 'UTC',
-    }).format(new Date(post.publishedAt)),
-    readTime: Math.max(1, Math.ceil(getBlogWordCount(post) / 200)),
+    publishedAt: post.publishedAt,
+    readTime: getBlogReadTime(post),
   }));
   const featuredListingPost = featuredPost
     ? posts.find((post) => post.slug === featuredPost.slug)
     : undefined;
-  const featured = featuredListingPost
-    ? {
-        ...featuredListingPost,
-        authorName: 'Julia Adam',
-        authorAvatar: '',
-        readTime: 7,
-      }
-    : undefined;
+  const featured = featuredListingPost;
 
   return (
     <BlogListing

@@ -1,10 +1,12 @@
-import postOne from './posts/beauty-is-natural';
-import postTwo from './posts/post-two';
+import beautyIsNatural from './posts/beauty-is-natural';
+import ultimateSkincareRoutine from './posts/ultimate-skincare-routine';
+import ladiesSalonAlNahyanZone1 from './posts/ladies-salon-al-nahyan-zone-1-abu-dhabi';
+import beautySalonNearAlWahdaMall from './posts/beauty-salon-near-al-wahda-mall-abu-dhabi';
 import type { BlogPost } from './types';
 
 export type { BlogContentBlock, BlogPost } from './types';
 
-const POSTS: BlogPost[] = [postOne, postTwo];
+const POSTS: BlogPost[] = [beautyIsNatural, ultimateSkincareRoutine, ladiesSalonAlNahyanZone1, beautySalonNearAlWahdaMall];
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const WORD_PATTERN = /[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu;
 
@@ -29,6 +31,10 @@ export function getBlogWordCount(post: BlogPost): number {
   }
 
   return words.join(' ').match(WORD_PATTERN)?.length ?? 0;
+}
+
+export function getBlogReadTime(post: BlogPost): number {
+  return Math.max(1, Math.ceil(getBlogWordCount(post) / 200));
 }
 
 function validatePosts(): void {

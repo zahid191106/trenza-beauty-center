@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import type { BlogPost } from '@/data/blogs/types';
-import { getBlogWordCount } from '@/data/blogs';
+import { getBlogReadTime, getBlogWordCount } from '@/data/blogs';
 
 export default function BlogHeader({ post }: { post: BlogPost }) {
   const wordCount = getBlogWordCount(post);
-  const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+  const readingTime = getBlogReadTime(post);
   const publishedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
     dateStyle: 'long',
     timeZone: 'UTC',
@@ -23,20 +23,6 @@ export default function BlogHeader({ post }: { post: BlogPost }) {
           {post.excerpt}
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-neutral-600">
-          <span className="inline-flex items-center gap-2">
-            <span className="relative h-9 w-9 overflow-hidden rounded-full border border-pink-color/40 bg-light-color">
-              <Image
-                src={post.authorAvatar}
-                alt=""
-                fill
-                sizes="36px"
-                className="object-cover object-top"
-              />
-            </span>
-            <span className="font-bold uppercase tracking-[0.08em] text-neutral-700">
-              {post.authorName}
-            </span>
-          </span>
           <time dateTime={post.publishedAt}>{publishedDate}</time>
           <span>{readingTime} min read</span>
           <span>{wordCount.toLocaleString()} words</span>

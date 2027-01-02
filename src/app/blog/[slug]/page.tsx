@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import BlogDetailsReader from '@/components/blog/BlogDetailsReader';
-import { getAllBlogs, getBlogBySlug, getBlogWordCount } from '@/data/blogs';
+import { getAllBlogs, getBlogBySlug, getBlogReadTime } from '@/data/blogs';
 import { getWhatsAppBookingUrl } from '@/data/salonData';
 
 const SITE_URL =
@@ -46,9 +47,21 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogArticlePage({
-  params,
-}: BlogArticlePageProps) {
+function BlogArticleFallback() {
+  return (
+    <main className="mx-auto min-h-[60vh] max-w-5xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-3xl animate-pulse space-y-6">
+        <div className="h-4 w-32 rounded bg-neutral-200" />
+        <div className="h-10 w-full rounded bg-neutral-200" />
+        <div className="h-10 w-3/4 rounded bg-neutral-200" />
+        <div className="h-5 w-48 rounded bg-neutral-200" />
+        <div className="aspect-video rounded-2xl bg-neutral-200" />
+      </div>
+    </main>
+  );
+}
+
+async function BlogArticleContent({ params }: BlogArticlePageProps) {
   const { slug } = await params;
   const post = getBlogBySlug(slug);
 
@@ -66,13 +79,8 @@ export default async function BlogArticlePage({
       category: relatedPost.category,
       image: relatedPost.image,
       imageAlt: relatedPost.imageAlt,
-      authorName: relatedPost.authorName,
-      authorAvatar: relatedPost.authorAvatar,
-      publishedAt: new Intl.DateTimeFormat('en', {
-        dateStyle: 'medium',
-        timeZone: 'UTC',
-      }).format(new Date(relatedPost.publishedAt)),
-      readTime: Math.ceil(getBlogWordCount(relatedPost) / 200),
+      publishedAt: relatedPost.publishedAt,
+      readTime: getBlogReadTime(relatedPost),
     }));
 
   const structuredData = {
@@ -106,5 +114,13 @@ export default async function BlogArticlePage({
         bookingUrl={getWhatsAppBookingUrl()}
       />
     </>
+  );
+}
+
+export default function BlogArticlePage({ params }: BlogArticlePageProps) {
+  return (
+    <Suspense fallback={<BlogArticleFallback />}>
+      <BlogArticleContent params={params} />
+    </Suspense>
   );
 }

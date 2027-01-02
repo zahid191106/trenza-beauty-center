@@ -21,7 +21,7 @@ const QUICK_LINKS = [
   { label: 'About Trenza', href: '/about' },
   { label: 'Popular Services', href: '/services' },
   { label: 'Why Choose Us', href: '#why-trenza' },
-  { label: 'Meet Stylists', href: '#stylists' },
+  { label: 'Meet Stylists', href: '/team' },
   { label: 'Happy Clients', href: '#testimonials' },
   { label: 'Blogs', href: '/blog' },
   { label: 'Contact Us', href: '/contact' },

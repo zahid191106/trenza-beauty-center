@@ -1,6 +1,6 @@
 import type { BlogPost } from '../types';
 
-const postOne: BlogPost = {
+const beautyIsNatural: BlogPost = {
   slug: 'beauty-is-natural',
   title:
     'Beauty Is Natural: The Ultimate Guide to Effortless Radiance and Holistic Salon Care in Abu Dhabi',
@@ -223,4 +223,4 @@ const postOne: BlogPost = {
   ],
 };
 
-export default postOne;
+export default beautyIsNatural;

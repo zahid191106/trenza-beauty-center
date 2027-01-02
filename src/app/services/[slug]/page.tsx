@@ -60,7 +60,7 @@ function ServiceDetailFallback() {
         <div className="h-4 w-40 animate-pulse rounded bg-light-color" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           <div className="lg:col-span-7 space-y-7">
-            <div className="aspect-[16/10] animate-pulse rounded-tl-[36px] rounded-br-[36px] bg-light-color" />
+            <div className="aspect-16/10 animate-pulse rounded-tl-[36px] rounded-br-[36px] bg-light-color" />
             <div className="space-y-4">
               <div className="h-8 w-2/3 animate-pulse rounded bg-light-color" />
               <div className="h-4 w-full animate-pulse rounded bg-light-color" />
@@ -93,12 +93,12 @@ async function ServiceDetailContent({ params }: PageProps) {
   const related = getRelatedServices(service, 3);
 
   return (
-    <main className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-x-clip">
+    <main className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-x-clip">
       <img
-        src="/images/leaf-up.png"
+        src="/images/leaf-down.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none hidden sm:block absolute top-14 -left-6 w-28 md:w-36 h-auto opacity-80 z-0"
+        className="pointer-events-none select-none hidden sm:block absolute top-14 -left-6 w-28 md:w-56 h-auto opacity-80 z-0"
       />
       <img
         src="/images/leaf-down.png"
@@ -122,7 +122,7 @@ async function ServiceDetailContent({ params }: PageProps) {
         {/* Main 2-Column Detail Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7 space-y-7">
-            <div className="relative aspect-[16/10] rounded-tl-[36px] rounded-br-[36px] rounded-tr-[10px] rounded-bl-[10px] border border-pink-color/45 pink-shadow overflow-hidden bg-light-color">
+            <div className="relative aspect-16/10 rounded-tl-[36px] rounded-br-[36px] rounded-tr-[10px] rounded-bl-[10px] border border-pink-color/45 pink-shadow overflow-hidden bg-light-color">
               <img
                 src={service.image}
                 alt={service.name}
@@ -140,7 +140,7 @@ async function ServiceDetailContent({ params }: PageProps) {
               <div className="flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="h-12 w-[2px] bg-dark-pink/80 shrink-0"
+                  className="h-12 w-0.5 bg-dark-pink/80 shrink-0"
                 />
                 <div>
                   <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-dark-pink">
@@ -158,13 +158,13 @@ async function ServiceDetailContent({ params }: PageProps) {
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 {service.details}
               </p>
-              <p className="text-xs sm:text-sm text-neutral-500">
+              <p className="text-xs sm:text-sm text-neutral-600">
                 Visit {SALON_INFO.name} at {SALON_INFO.address}.
               </p>
             </div>
 
             {/* What's Included */}
-            <div className="bg-white rounded-tl-[26px] rounded-br-[26px] rounded-tr-[6px] rounded-bl-[6px] border border-pink-color/35 pink-shadow p-6">
+            <div className="bg-white rounded-tl-[26px] rounded-br-[26px] rounded-tr-md rounded-bl-md border border-pink-color/35 pink-shadow p-6">
               <h2 className="text-sm font-extrabold tracking-wider uppercase text-neutral-900 mb-4">
                 What&apos;s Included
               </h2>
@@ -206,9 +206,9 @@ async function ServiceDetailContent({ params }: PageProps) {
               <Link
                 key={item.id}
                 href={`/services/${item.id}`}
-                className="group bg-white rounded-tl-[24px] rounded-br-[24px] rounded-tr-[6px] rounded-bl-[6px] border border-pink-color/35 pink-shadow overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1"
+                className="group bg-white rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md border border-pink-color/35 pink-shadow overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1"
               >
-                <div className="aspect-[16/9] bg-light-color overflow-hidden">
+                <div className="aspect-video bg-light-color overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -220,11 +220,11 @@ async function ServiceDetailContent({ params }: PageProps) {
                     <h3 className="text-base font-extrabold text-neutral-900 group-hover:text-dark-pink transition-colors">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-neutral-500 mt-1 line-clamp-2">
+                    <p className="text-sm text-neutral-600 mt-1 line-clamp-2">
                       {item.summary}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between text-xs font-bold">
+                  <div className="flex items-center justify-between text-sm font-bold">
                     <span className="text-dark-pink">{item.price}</span>
                     <span className="inline-flex items-center gap-1 text-neutral-500">
                       <Clock className="w-3.5 h-3.5 text-dark-pink/75" />

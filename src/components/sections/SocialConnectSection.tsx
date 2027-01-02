@@ -99,7 +99,7 @@ export default function SocialConnectSection() {
 
   return (
     <section className="px-4 pb-16 pt-6 sm:px-6 sm:pb-20 lg:px-8">
-      <div className="mx-auto max-w-7xl px-">
+      <div className="mx-auto max-w-7xl">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}

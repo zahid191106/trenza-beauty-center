@@ -4,18 +4,29 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import { useRef } from 'react';
 import BlogCard from '@/components/blog/BlogCard';
-import { BLOG_POSTS } from '@/data/salonData';
+
+export interface BlogSectionPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  imageAlt: string;
+  publishedAt: string;
+  readTime: number;
+}
 
 function MobileStackedBlogCard({
   post,
   index,
   count,
   scrollYProgress,
+  href,
 }: {
-  post: (typeof BLOG_POSTS)[number];
+  post: BlogSectionPost;
   index: number;
   count: number;
   scrollYProgress: MotionValue<number>;
+  href: string;
 }) {
   const targetScale = 1 - (count - index) * 0.04;
   const scale = useTransform(
@@ -39,16 +50,16 @@ function MobileStackedBlogCard({
         excerpt={post.excerpt}
         image={post.image}
         imageAlt={post.imageAlt}
-        authorName={post.authorName}
-        authorAvatar={post.authorAvatar}
-        href={post.href}
+        href={href}
+        publishedAt={post.publishedAt}
+        readTime={post.readTime}
         compact
       />
     </motion.div>
   );
 }
 
-export default function BlogsSection() {
+export default function BlogsSection({ posts }: { posts: BlogSectionPost[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -93,29 +104,30 @@ export default function BlogsSection() {
           ref={containerRef}
           className="block space-y-8 pb-24 md:hidden"
         >
-          {BLOG_POSTS.map((post, index) => (
+          {posts.map((post, index) => (
             <MobileStackedBlogCard
-              key={post.id}
+              key={post.slug}
               post={post}
               index={index}
-              count={BLOG_POSTS.length}
+              count={posts.length}
               scrollYProgress={scrollYProgress}
+              href={`/blog/${post.slug}`}
             />
           ))}
         </div>
 
         {/* Desktop: 3-column blog grid */}
         <div className="hidden md:grid md:grid-cols-3 gap-6 sm:gap-7">
-          {BLOG_POSTS.map((post) => (
+          {posts.map((post) => (
             <BlogCard
-              key={post.id}
+              key={post.slug}
               title={post.title}
               excerpt={post.excerpt}
               image={post.image}
               imageAlt={post.imageAlt}
-              authorName={post.authorName}
-              authorAvatar={post.authorAvatar}
-              href={post.href}
+              href={`/blog/${post.slug}`}
+              publishedAt={post.publishedAt}
+              readTime={post.readTime}
             />
           ))}
         </div>

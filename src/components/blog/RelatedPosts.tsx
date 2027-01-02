@@ -1,4 +1,5 @@
 import BlogCard from '@/components/blog/BlogCard';
+import { getBlogReadTime } from '@/data/blogs';
 import type { BlogPost } from '@/data/blogs/types';
 
 export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
@@ -27,10 +28,10 @@ export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
             excerpt={post.excerpt}
             image={post.image}
             imageAlt={post.imageAlt}
-            authorName={post.authorName}
-            authorAvatar={post.authorAvatar}
             category={post.category}
             href={`/blog/${post.slug}`}
+            publishedAt={post.publishedAt}
+            readTime={getBlogReadTime(post)}
           />
         ))}
       </div>

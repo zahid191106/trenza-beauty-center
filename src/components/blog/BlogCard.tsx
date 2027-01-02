@@ -10,13 +10,11 @@ export interface BlogCardProps {
   excerpt: string;
   image: string;
   imageAlt: string;
-  authorName: string;
-  authorAvatar: string;
   href: string;
   category?: string;
   compact?: boolean;
-  publishedAt?: string;
-  readTime?: number;
+  publishedAt: string;
+  readTime: number;
   storytelling?: boolean;
   storyIndex?: number;
 }
@@ -26,8 +24,6 @@ export default function BlogCard({
   excerpt,
   image,
   imageAlt,
-  authorName,
-  authorAvatar,
   href,
   category = 'Beauty & self-care',
   compact = false,
@@ -36,11 +32,10 @@ export default function BlogCard({
   storytelling = false,
   storyIndex = 0,
 }: BlogCardProps) {
-  const initials = authorName
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('');
+  const formattedPublishedAt = new Intl.DateTimeFormat('en', {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  }).format(new Date(publishedAt));
 
   return (
     <MotionConfig reducedMotion="user">
@@ -83,17 +78,6 @@ export default function BlogCard({
           </div>
 
           <div className={`flex flex-1 flex-col pt-4 ${compact ? 'px-0 pb-0' : ''}`}>
-            {(publishedAt || readTime) && (
-              <p className="mb-2 flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">
-                {readTime ? <span>{readTime} min read</span> : null}
-                {readTime && publishedAt ? (
-                  <span aria-hidden="true" className="text-[#C81D77]/50">
-                    ·
-                  </span>
-                ) : null}
-                {publishedAt ? <time>{publishedAt}</time> : null}
-              </p>
-            )}
             <h2 className="text-lg font-bold uppercase leading-snug text-neutral-900 transition-colors group-hover:text-[#C81D77] sm:text-xl">
               {title}
             </h2>
@@ -102,23 +86,12 @@ export default function BlogCard({
             </p>
 
             <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#C81D77]/10 pt-4">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C81D77]/20 bg-[#F7DCE2] text-[10px] font-bold uppercase text-[#C81D77]">
-                  {authorAvatar ? (
-                    <Image
-                      src={authorAvatar}
-                      alt=""
-                      fill
-                      sizes="36px"
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    initials
-                  )}
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-bold uppercase tracking-[0.12em] text-neutral-500 sm:text-xs">
+                <time dateTime={publishedAt}>{formattedPublishedAt}</time>
+                <span aria-hidden="true" className="text-[#C81D77]/50">
+                  ·
                 </span>
-                <span className="truncate text-[10px] font-bold uppercase tracking-widest text-neutral-700 sm:text-xs">
-                  {authorName}
-                </span>
+                <span>{readTime} min read</span>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#C81D77] px-3 py-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white transition-colors group-hover:bg-[#a81764] sm:px-4 sm:text-[10px]">
                 Read more

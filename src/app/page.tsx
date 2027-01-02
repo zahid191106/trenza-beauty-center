@@ -15,8 +15,22 @@ import {
   TeamSection,
   WhyUsSection,
 } from "@/components";
+import { getAllBlogs, getBlogReadTime } from "@/data/blogs";
+import type { BlogSectionPost } from "@/components/sections/BlogSection";
 
 export default function Home() {
+  const blogPosts: BlogSectionPost[] = getAllBlogs()
+    .slice(0, 3)
+    .map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      excerpt: post.excerpt,
+      image: post.image,
+      imageAlt: post.imageAlt,
+      publishedAt: post.publishedAt,
+      readTime: getBlogReadTime(post),
+    }));
+
   return (
     <main>
       <div id="home">
@@ -33,7 +47,7 @@ export default function Home() {
       <LookbookSection />
       <ReviewsSection />
       <AppointmentSection />
-      <BlogSection />
+      <BlogSection posts={blogPosts} />
       <FaqSection />
       <ContactSection />
     </main>

@@ -606,10 +606,10 @@ export const BOOKING_SERVICES = SALON_SERVICES;
 
 export const BOOKING_STYLISTS = [
   'Any Available Stylist',
-  'Perri Jonas (Hair Stylist)',
-  'Airene Molly (Makeup Artist)',
-  'Alexi Allen (Massage Specialist)',
-  'Sofia Kelly (Massage Specialist)',
+  'Love Joy (Senior Nail Technician)',
+  'Myla (Senior Hair Technician)',
+  'Analyn (Moroccan Bath and Junior Hair Technician)',
+  'Rasmiya (Waxing and Threading Technician)',
 ] as const;
 
 export const BOOKING_TIME_SLOTS = [

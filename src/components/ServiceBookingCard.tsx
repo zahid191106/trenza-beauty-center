@@ -36,7 +36,7 @@ export default function ServiceBookingCard({
     <aside className="bg-light-color/75 rounded-tl-[32px] rounded-br-[32px] rounded-tr-[8px] rounded-bl-[8px] border border-pink-color/50 pink-shadow p-6 sm:p-7 space-y-5 lg:sticky lg:top-24">
       <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-dark-pink/15">
         <div>
-          <span className="block text-[10px] font-bold tracking-[0.2em] uppercase text-dark-pink">
+          <span className="block text-xs font-bold tracking-[0.2em] uppercase text-dark-pink">
             Starting Rate
           </span>
           <span className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
@@ -79,7 +79,7 @@ export default function ServiceBookingCard({
       <div>
         <label
           htmlFor="service-date"
-          className="block text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-700 mb-1.5"
+          className="block text-xs font-bold tracking-[0.16em] uppercase text-neutral-700 mb-1.5"
         >
           Preferred Date (Optional)
         </label>
@@ -99,7 +99,7 @@ export default function ServiceBookingCard({
       <div>
         <label
           htmlFor="service-notes"
-          className="block text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-700 mb-1.5"
+          className="block text-xs font-bold tracking-[0.16em] uppercase text-neutral-700 mb-1.5"
         >
           Notes or Reference (Optional)
         </label>
@@ -120,10 +120,10 @@ export default function ServiceBookingCard({
         className="w-full inline-flex items-center justify-center gap-2 bg-dark-pink hover:bg-dark-pink-hover text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase px-6 py-4 rounded-tl-[20px] rounded-br-[20px] rounded-tr-[4px] rounded-bl-[4px] transition-colors"
       >
         <FaWhatsapp className="w-4 h-4" />
-        Book {service.name} on WhatsApp
+        Book on WhatsApp
       </a>
 
-      <p className="flex items-center justify-center gap-1.5 text-[11px] text-neutral-600">
+      <p className="flex items-center justify-center gap-1.5 text-sm text-neutral-700">
         <ShieldCheck className="w-3.5 h-3.5 text-dark-pink shrink-0" />
         No online prepayment required · Instant Abu Dhabi desk reply
       </p>

@@ -33,8 +33,6 @@ type RelatedPost = Pick<
   | 'category'
   | 'image'
   | 'imageAlt'
-  | 'authorName'
-  | 'authorAvatar'
 > & {
   publishedAt: string;
   readTime: number;
@@ -215,6 +213,12 @@ export default function BlogDetailsReader({
                 <Clock3 aria-hidden="true" className="h-4 w-4" />
                 {readingTime} min read
               </span>
+              <time
+                dateTime={post.publishedAt}
+                className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500"
+              >
+                {formattedDate}
+              </time>
             </div>
 
             <h1 className="text-2xl font-bold uppercase leading-tight tracking-wide text-neutral-900 sm:text-3xl lg:text-4xl">
@@ -231,28 +235,6 @@ export default function BlogDetailsReader({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#C81D77]/15 pt-5">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#C81D77]/20 bg-[#F7DCE2]">
-                  <Image
-                    src={post.authorAvatar}
-                    alt=""
-                    fill
-                    sizes="44px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold uppercase tracking-[0.12em] text-neutral-800">
-                    {post.authorName}
-                  </p>
-                  <time
-                    dateTime={post.publishedAt}
-                    className="mt-1 block text-xs text-neutral-500"
-                  >
-                    {formattedDate}
-                  </time>
-                </div>
-              </div>
               <button
                 type="button"
                 onClick={shareArticle}
@@ -460,8 +442,6 @@ export default function BlogDetailsReader({
                     excerpt={relatedPost.excerpt}
                     image={relatedPost.image}
                     imageAlt={relatedPost.imageAlt}
-                    authorName={relatedPost.authorName}
-                    authorAvatar={relatedPost.authorAvatar}
                     category={relatedPost.category}
                     href={`/blog/${relatedPost.slug}`}
                     publishedAt={relatedPost.publishedAt}
